@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="i9ai — Consultoria all-in-one de Inteligência Artificial para pessoas, empresas e governos. Transformamos sua dor em solução com IA sob medida." />
+  <meta name="theme-color" content="#050508" />
+  <title>i9ai — Inteligência Artificial sob medida</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS E RESET
+    ============================================================ */
+    :root {
+      --color-bg-primary: #050508;
+      --color-bg-secondary: #0a0a14;
+      --color-bg-card: rgba(255, 255, 255, 0.03);
+      --color-accent-primary: #6C63FF;
+      --color-accent-secondary: #00D4FF;
+      --color-accent-hot: #FF3CAC;
+      --color-accent-green: #00FF88;
+      --color-text-primary: #FFFFFF;
+      --color-text-secondary: rgba(255,255,255,0.65);
+      --color-text-muted: rgba(255,255,255,0.35);
+      --color-border: rgba(255,255,255,0.08);
+      --color-border-glow: rgba(108, 99, 255, 0.4);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-fast: 0.2s ease;
+      --transition-base: 0.35s ease;
+      --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body.no-custom-cursor { cursor: auto; }
+
+    ::selection { background: rgba(108, 99, 255, 0.4); color: #fff; }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: var(--font-body); border: none; cursor: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Focus visible */
+    :focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--color-accent-primary); border-radius: 3px; }
+
+    /* ============================================================
+       CURSOR PERSONALIZADO
+    ============================================================ */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(108, 99, 255, 0.6);
+      box-shadow: 0 0 20px rgba(108, 99, 255, 0.8), 0 0 40px rgba(108, 99, 255, 0.4);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+      mix-blend-mode: screen;
+    }
+
+    #cursor-follower {
+      position: fixed;
+      top: 0; left: 0;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(108, 99, 255, 0.4);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s linear, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+
+    body:hover #cursor { opacity: 1; }
+
+    .cursor-hover #cursor {
+      width: 40px; height: 40px;
+      background: rgba(108, 99, 255, 0.3);
+    }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .card-number {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .btn:hover::before { opacity: 1; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-hot));
+      color: #fff;
+      box-shadow: 0 0 30px rgba(108, 99, 255, 0.4), 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(108, 99, 255, 0.6), 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #00c853, #00e676);
+      color: #050508;
+      font-weight: 700;
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.4), 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 60px rgba(0, 255, 136, 0.6), 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--color-border-glow);
+      color: var(--color-text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-accent-primary);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(108, 99, 255, 0.2);
+    }
+
+    /* Fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+    .fade-up-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all var(--transition-base);
+    }
+
+    #navbar.scrolled {
+      padding: 12px 0;
+      background: rgba(5, 5, 8, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      flex-shrink: 0;
+      transition: transform var(--transition-base), filter var(--transition-base);
+    }
+
+    .nav-logo:hover .logo-icon {
+      transform: rotate(20deg) scale(1.08);
+      filter: drop-shadow(0 0 8px rgba(108, 99, 255, 0.7));
+    }
+
+    .logo-wordmark { display: inline-flex; align-items: baseline; letter-spacing: -0.03em; }
+    .nav-logo .logo-i9 { color: #fff; }
+
+    .nav-logo .logo-ai {
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .nav-cta { flex-shrink: 0; }
+
+    .btn-nav-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      color: #050508;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all var(--transition-base);
+      box-shadow: 0 0 20px rgba(0,255,136,0.3);
+      cursor: none;
+    }
+
+    .btn-nav-whatsapp:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 35px rgba(0,255,136,0.5);
+    }
+
+    .btn-nav-whatsapp svg { width: 16px; height: 16px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all var(--transition-base);
+    }
+
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 5, 8, 0.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-base);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .mobile-menu a:hover { color: #fff; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* Orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--color-accent-primary), transparent 70%);
+      top: -200px; left: -200px;
+      animation: orbFloat1 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--color-accent-secondary), transparent 70%);
+      top: 30%; right: -150px;
+      animation: orbFloat2 25s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--color-accent-hot), transparent 70%);
+      bottom: -100px; left: 30%;
+      animation: orbFloat3 18s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(80px, 60px) scale(1.1); }
+      66% { transform: translate(-40px, 80px) scale(0.95); }
+    }
+
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-60px, -80px) scale(1.15); }
+    }
+
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(60px, -40px) scale(1.1); }
+      80% { transform: translate(-30px, 30px) scale(0.9); }
+    }
+
+    /* Radial gradient overlay */
+    .hero-radial {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Powered badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1px solid rgba(108,99,255,0.35);
+      background: rgba(108, 99, 255, 0.08);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent-green);
+      box-shadow: 0 0 8px var(--color-accent-green);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .ai-word {
+      background: linear-gradient(135deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    /* Segment pills */
+    .hero-segments {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .segment-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border-glow);
+      background: rgba(108, 99, 255, 0.08);
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      transition: all var(--transition-base);
+      cursor: none;
+    }
+
+    .segment-pill:hover {
+      background: rgba(108, 99, 255, 0.18);
+      border-color: var(--color-accent-primary);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(108,99,255,0.3);
+    }
+
+    /* Typewriter */
+    .typewriter-container {
+      display: block;
+      min-height: 1.2em;
+    }
+
+    #typewriter-text {
+      color: var(--color-accent-secondary);
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--color-accent-secondary);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-cta { margin-bottom: 48px; }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 24px; height: 24px;
+      border-right: 2px solid rgba(255,255,255,0.3);
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg);
+      animation: scrollArrow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollArrow {
+      0%, 100% { transform: rotate(45deg) translateY(-4px); opacity: 0.3; }
+      50% { transform: rotate(45deg) translateY(4px); opacity: 1; }
+    }
+
+    /* ============================================================
+       ALL-IN-ONE
+    ============================================================ */
+    #all-in-one {
+      padding: 140px 0;
+      background: var(--color-bg-secondary);
+      position: relative;
+    }
+
+    #all-in-one::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-primary), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .services-row {
+      display: grid;
+      gap: 20px;
+    }
+
+    .services-row--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .services-row--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-row--center {
+      display: flex;
+      justify-content: center;
+    }
+
+    .services-row--center .service-card.featured {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .service-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(108, 99, 255, 0.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card:hover {
+      border-color: var(--color-border-glow);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(108, 99, 255, 0.15);
+    }
+
+    /* Featured card */
+    .service-card.featured {
+      background: linear-gradient(135deg, rgba(108, 99, 255, 0.12), rgba(0, 212, 255, 0.06));
+      position: relative;
+      border: none;
+    }
+
+    .service-card.featured::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+      z-index: -1;
+    }
+
+    .service-card.featured:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 80px rgba(108, 99, 255, 0.3);
+    }
+
+    .card-badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--color-accent-hot);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       OPORTUNIDADES
+    ============================================================ */
+    #oportunidades {
+      padding: 140px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .oportunidades-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .tabs-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--color-border);
+      border-radius: 100px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 100px;
+      background: transparent;
+      border: none;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      transition: all var(--transition-base);
+      cursor: none;
+    }
+
+    .tab-btn:hover { color: var(--color-text-secondary); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+    }
+
+    .tabs-content { width: 100%; }
+
+    .tab-panel {
+      display: none;
+      animation: tabFadeIn 0.4s ease forwards;
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .opp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .opp-card {
+      display: flex;
+      gap: 16px;
+      padding: 24px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      transition: all var(--transition-base);
+      backdrop-filter: blur(10px);
+    }
+
+    .opp-card:hover {
+      border-color: var(--color-border-glow);
+      background: rgba(108, 99, 255, 0.06);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .opp-body { flex: 1; }
+
+    .opp-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .opp-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .opp-tag {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tag-economia { background: rgba(0, 255, 136, 0.1); color: var(--color-accent-green); border: 1px solid rgba(0,255,136,0.2); }
+    .tag-escala { background: rgba(0, 212, 255, 0.1); color: var(--color-accent-secondary); border: 1px solid rgba(0,212,255,0.2); }
+    .tag-inovacao { background: rgba(108, 99, 255, 0.1); color: var(--color-accent-primary); border: 1px solid rgba(108,99,255,0.2); }
+    .tag-impacto { background: rgba(255, 60, 172, 0.1); color: var(--color-accent-hot); border: 1px solid rgba(255,60,172,0.2); }
+
+    /* ============================================================
+       COMO TRABALHAMOS
+    ============================================================ */
+    #como-trabalhamos {
+      padding: 140px 0;
+      background: var(--color-bg-secondary);
+      position: relative;
+    }
+
+    #como-trabalhamos::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-secondary), transparent);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-bottom: 64px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 52px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-hot), var(--color-accent-green));
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .timeline.line-visible::before { opacity: 0.6; }
+
+    .timeline-item {
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-number {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .timeline-number.n1 { background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .timeline-number.n2 { background: linear-gradient(135deg, var(--color-accent-secondary), var(--color-accent-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .timeline-number.n3 { background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .timeline-number.n4 { background: linear-gradient(135deg, var(--color-accent-green), var(--color-accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .timeline-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--color-text-primary);
+    }
+
+    .timeline-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+    }
+
+    .timeline-quote {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 48px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-quote::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 20px;
+      font-family: var(--font-heading);
+      font-size: 8rem;
+      font-weight: 800;
+      color: var(--color-accent-primary);
+      opacity: 0.1;
+      line-height: 1;
+    }
+
+    .timeline-quote p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .timeline-quote p strong { color: var(--color-text-primary); }
+
+    .timeline-quote cite {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-style: normal;
+    }
+
+    /* ============================================================
+       POR QUE i9ai
+    ============================================================ */
+    #diferenciais {
+      padding: 140px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diferenciais-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 50% 70% at 20% 50%, rgba(108, 99, 255, 0.05) 0%, transparent 70%);
+    }
+
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .diferencial-card {
+      padding: 36px 28px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      transition: all var(--transition-base);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diferencial-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary));
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .diferencial-card:hover::after { opacity: 1; }
+
+    .diferencial-card:hover {
+      border-color: var(--color-border-glow);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(108, 99, 255, 0.1);
+    }
+
+    .diferencial-stat {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .diferencial-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .diferencial-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       CTA FINAL
+    ============================================================ */
+    #cta {
+      padding: 140px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 80% at 50% 50%, rgba(108, 99, 255, 0.12) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(108, 99, 255, 0.06) 0%, rgba(0, 212, 255, 0.06) 100%);
+    }
+
+    .cta-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(108, 99, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-whatsapp-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.5);
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 40px rgba(0,255,136,0.5); }
+      50% { transform: translateY(-8px) scale(1.05); box-shadow: 0 0 60px rgba(0,255,136,0.7); }
+    }
+
+    .cta-whatsapp-icon svg { width: 40px; height: 40px; stroke: #050508; stroke-width: 2; }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .cta-desc {
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      border-radius: 100px;
+      background: #fff;
+      color: #050508;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: all var(--transition-base);
+      box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.5);
+      cursor: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 50px rgba(0, 255, 136, 0.6), 0 10px 40px rgba(0,0,0,0.3);
+      background: #f0fff7;
+    }
+
+    .cta-btn svg { width: 22px; height: 22px; stroke: #00c853; }
+
+    .cta-sub {
+      margin-top: 24px;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      padding: 80px 0 32px;
+      background: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo .logo-ai {
+      background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-base);
+      cursor: none;
+    }
+
+    .social-link svg { width: 18px; height: 18px; stroke: var(--color-text-muted); stroke-width: 1.8; transition: stroke var(--transition-fast); }
+
+    .social-link:hover { transform: translateY(-2px); }
+    .social-link.linkedin:hover { border-color: #0077b5; background: rgba(0,119,181,0.1); box-shadow: 0 0 20px rgba(0,119,181,0.3); }
+    .social-link.linkedin:hover svg { stroke: #0077b5; }
+    .social-link.instagram:hover { border-color: var(--color-accent-hot); background: rgba(255,60,172,0.1); box-shadow: 0 0 20px rgba(255,60,172,0.3); }
+    .social-link.instagram:hover svg { stroke: var(--color-accent-hot); }
+    .social-link.whatsapp:hover { border-color: var(--color-accent-green); background: rgba(0,255,136,0.1); box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+    .social-link.whatsapp:hover svg { stroke: var(--color-accent-green); }
+
+    .footer-nav h4 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-nav ul { display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-nav a {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-nav a:hover { color: #fff; }
+
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+      margin-bottom: 28px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-bottom span:last-child { color: var(--color-text-muted); }
+
+    /* ============================================================
+       RESPONSIVIDADE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-row--3 { grid-template-columns: repeat(2, 1fr); }
+      .services-row--2 { grid-template-columns: repeat(2, 1fr); }
+      .services-row--center .service-card.featured { max-width: 100%; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .timeline::before { display: none; }
+      .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-brand { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+
+      .services-row--3,
+      .services-row--2 { grid-template-columns: 1fr; }
+
+      .opp-grid { grid-template-columns: 1fr; }
+      .tabs-nav { flex-wrap: wrap; justify-content: center; }
+
+      .timeline { grid-template-columns: 1fr; gap: 32px; }
+      .timeline-item { text-align: left; display: flex; gap: 20px; align-items: flex-start; }
+      .timeline-number { font-size: 2.5rem; min-width: 60px; }
+
+      .diferenciais-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-brand { grid-column: span 1; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+      .timeline-quote { padding: 28px 24px; }
+
+      #cursor, #cursor-follower { display: none; }
+      body { cursor: auto; }
+      button, a { cursor: pointer; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .hero-segments { gap: 8px; }
+      .segment-pill { padding: 8px 16px; font-size: 0.82rem; }
+      .btn { padding: 12px 22px; font-size: 0.88rem; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .fade-up { opacity: 1; transform: none; }
+      #hero-canvas { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SEÇÃO: NAVBAR
+  ============================================================ -->
+  <nav id="navbar" role="navigation" aria-label="Navegação principal">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="#" class="nav-logo" aria-label="i9ai — Página inicial">
+          <svg class="logo-icon" viewBox="0 0 360 360" width="36" height="36" aria-hidden="true" focusable="false">
+            <circle cx="180" cy="180" r="160" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <polygon points="180.0,20.0 234.7,330.4 125.3,330.4" fill="#6C63FF" opacity="0.95"/>
+            <g fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2">
+              <path d="M180,20 L282.8,57.4 L337.6,152.2 L318.6,260 L234.7,330.4 L125.3,330.4 L41.4,260 L22.4,152.2 L77.2,57.4 Z"/>
+            </g>
+            <g stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none">
+              <line x1="180" y1="20" x2="282.8" y2="57.4"/>
+              <line x1="180" y1="20" x2="337.6" y2="152.2"/>
+              <line x1="180" y1="20" x2="318.6" y2="260"/>
+              <line x1="180" y1="20" x2="234.7" y2="330.4"/>
+              <line x1="180" y1="20" x2="125.3" y2="330.4"/>
+              <line x1="180" y1="20" x2="41.4" y2="260"/>
+              <line x1="180" y1="20" x2="22.4" y2="152.2"/>
+              <line x1="180" y1="20" x2="77.2" y2="57.4"/>
+            </g>
+            <circle cx="180" cy="20" r="5" fill="#6C63FF"/>
+            <circle cx="282.8" cy="57.4" r="4" fill="#6C63FF"/>
+            <circle cx="337.6" cy="152.2" r="4" fill="#6C63FF"/>
+            <circle cx="318.6" cy="260" r="4" fill="#6C63FF"/>
+            <circle cx="234.7" cy="330.4" r="4" fill="#6C63FF"/>
+            <circle cx="125.3" cy="330.4" r="4" fill="#6C63FF"/>
+            <circle cx="41.4" cy="260" r="4" fill="#6C63FF"/>
+            <circle cx="22.4" cy="152.2" r="4" fill="#6C63FF"/>
+            <circle cx="77.2" cy="57.4" r="4" fill="#6C63FF"/>
+          </svg>
+          <span class="logo-wordmark"><span class="logo-i9">i9</span><span class="logo-ai">AI</span></span>
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#all-in-one">Sobre</a></li>
+          <li><a href="#oportunidades">Soluções</a></li>
+          <li><a href="#como-trabalhamos">Metodologia</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
+             class="btn-nav-whatsapp"
+             aria-label="Falar no WhatsApp"
+             target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Fale conosco
+          </a>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+    <a href="#all-in-one" class="mobile-nav-link">Sobre</a>
+    <a href="#oportunidades" class="mobile-nav-link">Oportunidades</a>
+    <a href="#como-trabalhamos" class="mobile-nav-link">Como Trabalhamos</a>
+    <a href="#cta" class="mobile-nav-link">Contato</a>
+    <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
+       class="btn btn-whatsapp"
+       target="_blank" rel="noopener noreferrer">
+      <i data-lucide="message-circle" aria-hidden="true"></i>
+      Falar no WhatsApp
+    </a>
+  </div>
+
+  <!-- ============================================================
+       SEÇÃO: HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Seção principal">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-orb orb-2" aria-hidden="true"></div>
+    <div class="hero-orb orb-3" aria-hidden="true"></div>
+    <div class="hero-radial" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-badge fade-up" aria-label="Proposta de valor">
+          <span class="badge-dot" aria-hidden="true"></span>
+          IA de última geração — Resultados reais — Todo o Brasil
+        </div>
+
+        <h1 class="hero-title fade-up fade-up-delay-1">
+          Transformando realidades com<br>
+          <span class="ai-word">IA</span> sob medida para
+          <span class="typewriter-container">
+            <span id="typewriter-text">você</span><span class="cursor-blink" aria-hidden="true"></span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle fade-up fade-up-delay-2">
+          Desbloqueie o poder ilimitado da Inteligência Artificial.
+          A i9ai converte sua dor em solução — para <strong>pessoas, empresas e governos</strong>.
+          Tecnologia de ponta, entrega sob medida e compromisso real com o seu resultado.
+        </p>
+
+        <div class="hero-segments fade-up fade-up-delay-3" role="list" aria-label="Públicos atendidos">
+          <span class="segment-pill" role="listitem">Pessoas</span>
+          <span class="segment-pill" role="listitem">Empresas</span>
+          <span class="segment-pill" role="listitem">Governos</span>
+        </div>
+
+        <div class="hero-cta fade-up fade-up-delay-4">
+          <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
+             class="btn btn-whatsapp"
+             aria-label="Contar minha dor no WhatsApp"
+             target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Conte sua dor no WhatsApp
+          </a>
+        </div>
+
+        <div class="scroll-indicator fade-up fade-up-delay-5" aria-hidden="true">
+          <span>Explorar</span>
+          <div class="scroll-arrow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO: ALL-IN-ONE
+  ============================================================ -->
+  <section id="all-in-one" aria-labelledby="aio-title">
+    <div class="container">
+
+      <div class="section-header">
+        <h2 class="section-title fade-up" id="aio-title">
+          Tudo que você precisa em <span class="gradient-text">IA</span>, num só lugar
+        </h2>
+        <p class="section-subtitle fade-up fade-up-delay-2">
+          Da estratégia à execução — a i9ai é sua parceira completa em Inteligência Artificial
+        </p>
+      </div>
+
+      <div class="services-wrapper">
+
+        <!-- Linha 1: 3 cards iguais -->
+        <div class="services-row services-row--3">
+          <article class="service-card fade-up fade-up-delay-1" aria-label="Automação Inteligente">
+            <span class="card-number">01</span>
+            <h3 class="card-title">Automação Inteligente</h3>
+            <p class="card-desc">Eliminamos tarefas repetitivas com agentes de IA que trabalham 24/7. Ganhe tempo para o que realmente importa.</p>
+          </article>
+
+          <article class="service-card fade-up fade-up-delay-2" aria-label="Análise de Dados com IA">
+            <span class="card-number">02</span>
+            <h3 class="card-title">Análise de Dados com IA</h3>
+            <p class="card-desc">Transformamos dados em decisões. Dashboards inteligentes, previsões precisas e insights em tempo real.</p>
+          </article>
+
+          <article class="service-card fade-up fade-up-delay-3" aria-label="Agentes e Assistentes IA">
+            <span class="card-number">03</span>
+            <h3 class="card-title">Agentes e Assistentes IA</h3>
+            <p class="card-desc">Chatbots avançados, copilotos digitais e assistentes customizados para cada contexto do seu negócio.</p>
+          </article>
+        </div>
+
+        <!-- Linha 2: card destaque centralizado -->
+        <div class="services-row services-row--center">
+          <article class="service-card featured fade-up fade-up-delay-2" aria-label="i9ai All-in-One — Solução Completa">
+            <div class="card-badge-new" aria-label="Novidade">NOVO</div>
+            <h3 class="card-title" style="font-size:1.4rem;">i9ai All-in-One</h3>
+            <p class="card-desc" style="font-size:1rem; line-height:1.7;">
+              Uma única parceria que cobre toda a sua jornada em IA — do diagnóstico estratégico ao desenvolvimento, implantação e evolução contínua. Sem terceirizar. Sem fragmentar. Sem limites.
+            </p>
+          </article>
+        </div>
+
+        <!-- Linha 3: 2 cards iguais -->
+        <div class="services-row services-row--2">
+          <article class="service-card fade-up fade-up-delay-1" aria-label="IA para Governos">
+            <span class="card-number">04</span>
+            <h3 class="card-title">IA para Governos</h3>
+            <p class="card-desc">Modernizamos serviços públicos com IA ética e transparente. Mais eficiência, menos burocracia, melhor vida para o cidadão.</p>
+          </article>
+
+          <article class="service-card fade-up fade-up-delay-2" aria-label="Desenvolvimento Sob Medida">
+            <span class="card-number">05</span>
+            <h3 class="card-title">Desenvolvimento Sob Medida</h3>
+            <p class="card-desc">Criamos soluções completas de software + IA com velocidade, qualidade e precisão — do protótipo ao produto em produção.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO: OPORTUNIDADES
+  ============================================================ -->
+  <section id="oportunidades" aria-labelledby="opp-title">
+    <div class="oportunidades-bg" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="section-header">
+        <h2 class="section-title fade-up" id="opp-title">
+          A IA está reformulando <span class="gradient-text">tudo</span>.<br>Você está dentro ou fora?
+        </h2>
+        <p class="section-subtitle fade-up fade-up-delay-2">
+          As maiores oportunidades da história estão acontecendo agora. A i9ai te coloca na vanguarda.
+        </p>
+      </div>
+
+      <div class="tabs-wrapper fade-up fade-up-delay-2">
+
+        <div class="tabs-nav" role="tablist" aria-label="Públicos atendidos">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-pessoas" data-tab="pessoas" id="tab-pessoas">Pessoas</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-empresas" data-tab="empresas" id="tab-empresas">Empresas</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-governos" data-tab="governos" id="tab-governos">Governos</button>
+        </div>
+
+        <div class="tabs-content">
+
+          <!-- Panel: Pessoas -->
+          <div class="tab-panel active" id="panel-pessoas" role="tabpanel" aria-labelledby="tab-pessoas" data-tab="pessoas">
+            <div class="opp-grid">
+
+              <article class="opp-card">
+<div class="opp-body">
+                  <h3 class="opp-title">Aprenda IA sem ser técnico</h3>
+                  <p class="opp-desc">Cursos e mentorias práticas que traduzem o poder da IA para a sua realidade. Sem jargão, com resultado.</p>
+                  <span class="opp-tag tag-inovacao">Inovação</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Aumente sua renda com automações</h3>
+                  <p class="opp-desc">Automações personalizadas que trabalham por você enquanto você foca no que ama.</p>
+                  <span class="opp-tag tag-economia">Economia</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Crie seu negócio digital com IA</h3>
+                  <p class="opp-desc">Do zero ao produto em semanas. A i9ai te acompanha na jornada de empreender com inteligência artificial.</p>
+                  <span class="opp-tag tag-impacto">Impacto</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Potencialize sua carreira</h3>
+                  <p class="opp-desc">Habilidades do futuro hoje. Seja indispensável no seu mercado com domínio prático de IA.</p>
+                  <span class="opp-tag tag-escala">Escala</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Panel: Empresas -->
+          <div class="tab-panel" id="panel-empresas" role="tabpanel" aria-labelledby="tab-empresas" data-tab="empresas">
+            <div class="opp-grid">
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Reduza custos em até 70%</h3>
+                  <p class="opp-desc">Automação inteligente de processos operacionais que libera sua equipe para tarefas estratégicas e de alto valor.</p>
+                  <span class="opp-tag tag-economia">Economia</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Acelere vendas com IA conversacional</h3>
+                  <p class="opp-desc">Qualificação automática de leads, nutrição personalizada e fechamentos mais rápidos com assistentes de IA.</p>
+                  <span class="opp-tag tag-escala">Escala</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Decisões baseadas em dados</h3>
+                  <p class="opp-desc">Analytics preditivo que antecipa cenários, identifica riscos e aponta oportunidades antes da concorrência.</p>
+                  <span class="opp-tag tag-inovacao">Inovação</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Escale sem escalar equipe</h3>
+                  <p class="opp-desc">Agentes autônomos que executam tarefas complexas 24/7, permitindo crescimento exponencial com custos lineares.</p>
+                  <span class="opp-tag tag-impacto">Impacto</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Panel: Governos -->
+          <div class="tab-panel" id="panel-governos" role="tabpanel" aria-labelledby="tab-governos" data-tab="governos">
+            <div class="opp-grid">
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Atendimento ao cidadão 24/7</h3>
+                  <p class="opp-desc">IA ética e acessível que atende a população a qualquer hora, em múltiplos idiomas e com total transparência.</p>
+                  <span class="opp-tag tag-impacto">Impacto</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Combate à corrupção com IA</h3>
+                  <p class="opp-desc">Análise inteligente de dados públicos que identifica anomalias, desvios e padrões suspeitos em tempo real.</p>
+                  <span class="opp-tag tag-inovacao">Inovação</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Saúde pública com IA preditiva</h3>
+                  <p class="opp-desc">Epidemiologia digital, previsão de demanda hospitalar e gestão inteligente de recursos de saúde.</p>
+                  <span class="opp-tag tag-escala">Escala</span>
+                </div>
+              </article>
+
+              <article class="opp-card">
+
+                <div class="opp-body">
+                  <h3 class="opp-title">Educação personalizada com IA</h3>
+                  <p class="opp-desc">Assistentes pedagógicos que adaptam o ensino ao ritmo de cada aluno, democratizando a educação de qualidade.</p>
+                  <span class="opp-tag tag-economia">Economia</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO: COMO TRABALHAMOS
+  ============================================================ -->
+  <section id="como-trabalhamos" aria-labelledby="ct-title">
+    <div class="container">
+
+      <div class="section-header">
+        <h2 class="section-title fade-up" id="ct-title">
+          Como a i9ai transforma sua <span class="gradient-text">dor</span> em resultado
+        </h2>
+        <p class="section-subtitle fade-up fade-up-delay-2">
+          Um processo simples, transparente e poderoso — do primeiro contato à entrega.
+        </p>
+      </div>
+
+      <div class="timeline" id="timeline" role="list" aria-label="Etapas do processo">
+
+        <article class="timeline-item fade-up fade-up-delay-1" role="listitem">
+          <div class="timeline-number n1" aria-hidden="true">01</div>
+
+          <h3 class="timeline-title">Escuta Ativa</h3>
+          <p class="timeline-desc">Você nos conta sua dor pelo WhatsApp. Sem formulários complexos, sem burocracia. Apenas uma conversa honesta sobre o que te trava.</p>
+        </article>
+
+        <article class="timeline-item fade-up fade-up-delay-2" role="listitem">
+          <div class="timeline-number n2" aria-hidden="true">02</div>
+
+          <h3 class="timeline-title">Diagnóstico IA</h3>
+          <p class="timeline-desc">Nossa equipe analisa seu contexto e mapeia as melhores oportunidades de IA para o seu caso específico. Identificamos o que vai gerar mais resultado.</p>
+        </article>
+
+        <article class="timeline-item fade-up fade-up-delay-3" role="listitem">
+          <div class="timeline-number n3" aria-hidden="true">03</div>
+
+          <h3 class="timeline-title">Reunião de Alinhamento</h3>
+          <p class="timeline-desc">Agendamos uma reunião pelo Google Meet para apresentar o Diagnóstico completo e a solução proposta. Você vê tudo com clareza — e decide com segurança.</p>
+        </article>
+
+        <article class="timeline-item fade-up fade-up-delay-4" role="listitem">
+          <div class="timeline-number n4" aria-hidden="true">04</div>
+
+          <h3 class="timeline-title">Entrega e Evolução</h3>
+          <p class="timeline-desc">Você recebe sua solução funcionando. E continuamos juntos — porque IA é uma jornada de melhoria contínua, não um projeto pontual.</p>
+        </article>
+
+      </div>
+
+      <div class="timeline-quote fade-up">
+        <p>"A barreira entre ideia e produto acabou.<br>
+        <strong>Não há limites para a qualidade que entregamos.</strong>"</p>
+        <cite>— Filosofia i9ai</cite>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO: CTA FINAL
+  ============================================================ -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <div class="cta-mesh" aria-hidden="true"></div>
+    <div class="container">
+      <div class="cta-content">
+
+        <h2 class="cta-title fade-up" id="cta-title">
+          Qual é a sua <span class="gradient-text">dor</span>?
+        </h2>
+
+        <p class="cta-desc fade-up fade-up-delay-2">
+          Conte para a gente. Em poucos minutos você terá clareza sobre como a IA pode transformar seu contexto.<br>
+          Sem jargão técnico. Sem compromisso. Só resultado.
+        </p>
+
+        <div class="fade-up fade-up-delay-3">
+          <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
+             class="cta-btn"
+             aria-label="Iniciar conversa no WhatsApp"
+             target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Iniciar conversa
+          </a>
+        </div>
+
+        <p class="cta-sub fade-up fade-up-delay-4">
+          Atendemos pessoas, empresas e governos em todo o Brasil.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO: FOOTER
+  ============================================================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg class="logo-icon" viewBox="0 0 360 360" width="40" height="40" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:8px;">
+              <circle cx="180" cy="180" r="160" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <polygon points="180.0,20.0 234.7,330.4 125.3,330.4" fill="#6C63FF" opacity="0.95"/>
+              <g fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2">
+                <path d="M180,20 L282.8,57.4 L337.6,152.2 L318.6,260 L234.7,330.4 L125.3,330.4 L41.4,260 L22.4,152.2 L77.2,57.4 Z"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none">
+                <line x1="180" y1="20" x2="282.8" y2="57.4"/>
+                <line x1="180" y1="20" x2="337.6" y2="152.2"/>
+                <line x1="180" y1="20" x2="318.6" y2="260"/>
+                <line x1="180" y1="20" x2="234.7" y2="330.4"/>
+                <line x1="180" y1="20" x2="125.3" y2="330.4"/>
+                <line x1="180" y1="20" x2="41.4" y2="260"/>
+                <line x1="180" y1="20" x2="22.4" y2="152.2"/>
+                <line x1="180" y1="20" x2="77.2" y2="57.4"/>
+              </g>
+              <circle cx="180" cy="20" r="5" fill="#6C63FF"/>
+              <circle cx="282.8" cy="57.4" r="4" fill="#6C63FF"/>
+              <circle cx="337.6" cy="152.2" r="4" fill="#6C63FF"/>
+              <circle cx="318.6" cy="260" r="4" fill="#6C63FF"/>
+              <circle cx="234.7" cy="330.4" r="4" fill="#6C63FF"/>
+              <circle cx="125.3" cy="330.4" r="4" fill="#6C63FF"/>
+              <circle cx="41.4" cy="260" r="4" fill="#6C63FF"/>
+              <circle cx="22.4" cy="152.2" r="4" fill="#6C63FF"/>
+              <circle cx="77.2" cy="57.4" r="4" fill="#6C63FF"/>
+            </svg>
+            <span class="logo-wordmark"><span class="logo-i9">i9</span><span class="logo-ai">AI</span></span>
+          </div>
+          <p class="footer-tagline">
+            Inteligência Artificial sob medida para pessoas, empresas e governos.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <h4>Navegação</h4>
+          <ul role="list">
+            <li><a href="#all-in-one">Sobre</a></li>
+            <li><a href="#oportunidades">Soluções</a></li>
+            <li><a href="#como-trabalhamos">Metodologia</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-nav" aria-label="Informações de contato">
+          <h4>Contato</h4>
+          <ul role="list">
+            <li>
+              <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai."
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="Contato via WhatsApp Business">
+                WhatsApp Business
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-divider" aria-hidden="true"></div>
+
+      <div class="footer-bottom">
+        <span>© 2026 i9ai. Todos os direitos reservados.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // Inicializa os ícones Lucide
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initAll();
+    });
+
+    function initAll() {
+      initCursor();
+      initNavbar();
+      initHamburger();
+      initParticles();
+      initIntersectionObserver();
+      initTypewriter();
+      initTabs();
+      initCounters();
+      initSmoothScroll();
+      initTimelineLine();
+    }
+
+    /* ============================================================
+       CURSOR PERSONALIZADO
+    ============================================================ */
+    function initCursor() {
+      const cursor = document.getElementById('cursor');
+      const follower = document.getElementById('cursor-follower');
+      if (!cursor || !follower) return;
+
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+
+      let mouseX = 0, mouseY = 0;
+      let followerX = 0, followerY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      });
+
+      function animateFollower() {
+        followerX += (mouseX - followerX) * 0.12;
+        followerY += (mouseY - followerY) * 0.12;
+        follower.style.left = followerX + 'px';
+        follower.style.top = followerY + 'px';
+        requestAnimationFrame(animateFollower);
+      }
+      animateFollower();
+
+      // Hover effect on interactive elements
+      const interactives = document.querySelectorAll('a, button, .tab-btn, .segment-pill, .service-card, .opp-card, .diferencial-card');
+      interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+    /* ============================================================
+       NAVBAR — scroll effect
+    ============================================================ */
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      const onScroll = () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    /* ============================================================
+       HAMBURGER MENU
+    ============================================================ */
+    function initHamburger() {
+      const btn = document.getElementById('hamburgerBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+
+      let open = false;
+
+      function toggle() {
+        open = !open;
+        btn.classList.toggle('active', open);
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      btn.addEventListener('click', toggle);
+
+      // Close on link click
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (open) toggle();
+        });
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && open) toggle();
+      });
+    }
+
+    /* ============================================================
+       CANVAS PARTÍCULAS — rede neural
+    ============================================================ */
+    function initParticles() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+      let mouseX = -9999, mouseY = -9999;
+
+      const CONFIG = {
+        particleCount: 80,
+        maxDistance: 140,
+        particleSize: 1.5,
+        speed: 0.4,
+        lineOpacityBase: 0.15,
+        particleColor: [108, 99, 255],
+        lineColor: [108, 99, 255],
+        mouseRadius: 180,
+        mouseForce: 0.08,
+      };
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+
+      function createParticles() {
+        particles = [];
+        for (let i = 0; i < CONFIG.particleCount; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * CONFIG.speed,
+            vy: (Math.random() - 0.5) * CONFIG.speed,
+            radius: Math.random() * CONFIG.particleSize + 0.5,
+            opacity: Math.random() * 0.5 + 0.3,
+          });
+        }
+      }
+
+      function drawParticle(p) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${CONFIG.particleColor.join(',')}, ${p.opacity})`;
+        ctx.fill();
+      }
+
+      function drawLine(p1, p2, dist) {
+        const opacity = (1 - dist / CONFIG.maxDistance) * CONFIG.lineOpacityBase;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(${CONFIG.lineColor.join(',')}, ${opacity})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+
+      function update() {
+        particles.forEach(p => {
+          // Mouse repulsion
+          const dx = p.x - mouseX;
+          const dy = p.y - mouseY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONFIG.mouseRadius) {
+            const force = (CONFIG.mouseRadius - dist) / CONFIG.mouseRadius;
+            p.vx += dx / dist * force * CONFIG.mouseForce;
+            p.vy += dy / dist * force * CONFIG.mouseForce;
+          }
+
+          // Limit speed
+          const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+          if (speed > CONFIG.speed * 3) {
+            p.vx = (p.vx / speed) * CONFIG.speed * 3;
+            p.vy = (p.vy / speed) * CONFIG.speed * 3;
+          }
+
+          // Damping
+          p.vx *= 0.995;
+          p.vy *= 0.995;
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Wrap edges
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < CONFIG.maxDistance) {
+              drawLine(particles[i], particles[j], dist);
+            }
+          }
+        }
+
+        // Draw particles
+        particles.forEach(drawParticle);
+      }
+
+      let animId;
+      function loop() {
+        update();
+        draw();
+        animId = requestAnimationFrame(loop);
+      }
+
+      // Mouse tracking
+      document.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+      });
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      loop();
+    }
+
+    /* ============================================================
+       INTERSECTION OBSERVER — fade-up animations
+    ============================================================ */
+    function initIntersectionObserver() {
+      const elements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    /* ============================================================
+       TYPEWRITER EFFECT — hero
+    ============================================================ */
+    function initTypewriter() {
+      const el = document.getElementById('typewriter-text');
+      if (!el) return;
+
+      const words = ['você', 'empresas', 'governos'];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let paused = false;
+
+      const TYPING_SPEED = 90;
+      const DELETING_SPEED = 55;
+      const PAUSE_DURATION = 1800;
+
+      function type() {
+        const current = words[wordIndex];
+
+        if (paused) return;
+
+        if (isDeleting) {
+          charIndex--;
+          el.textContent = current.substring(0, charIndex);
+          if (charIndex === 0) {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            setTimeout(type, 400);
+            return;
+          }
+          setTimeout(type, DELETING_SPEED);
+        } else {
+          charIndex++;
+          el.textContent = current.substring(0, charIndex);
+          if (charIndex === current.length) {
+            paused = true;
+            setTimeout(() => {
+              paused = false;
+              isDeleting = true;
+              type();
+            }, PAUSE_DURATION);
+            return;
+          }
+          setTimeout(type, TYPING_SPEED);
+        }
+      }
+
+      // Start after a short delay
+      setTimeout(type, 1200);
+    }
+
+    /* ============================================================
+       TABS INTERATIVAS — Oportunidades
+    ============================================================ */
+    function initTabs() {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+
+          // Update buttons
+          buttons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Update panels
+          panels.forEach(panel => {
+            panel.classList.remove('active');
+          });
+          const targetPanel = document.getElementById('panel-' + target);
+          if (targetPanel) {
+            targetPanel.classList.add('active');
+          }
+        });
+      });
+
+      // Keyboard navigation
+      buttons.forEach((btn, i) => {
+        btn.addEventListener('keydown', (e) => {
+          let idx = i;
+          if (e.key === 'ArrowRight') idx = (i + 1) % buttons.length;
+          else if (e.key === 'ArrowLeft') idx = (i - 1 + buttons.length) % buttons.length;
+          else return;
+          buttons[idx].focus();
+          buttons[idx].click();
+        });
+      });
+    }
+
+    /* ============================================================
+       CONTADORES ANIMADOS — Diferenciais
+    ============================================================ */
+    function initCounters() {
+      const counters = document.querySelectorAll('.diferencial-stat[data-target]');
+      let observed = false;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !observed) {
+            observed = true;
+            counters.forEach(counter => animateCounter(counter));
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const section = document.getElementById('diferenciais');
+      if (section) observer.observe(section);
+
+      function animateCounter(el) {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1500;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4); // easeOutQuart
+          const current = Math.floor(eased * target);
+          el.textContent = current + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = target + suffix;
+          }
+        }
+
+        requestAnimationFrame(update);
+      }
+    }
+
+    /* ============================================================
+       SMOOTH SCROLL — navbar links
+    ============================================================ */
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          const offset = 80; // navbar height
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+    }
+
+    /* ============================================================
+       TIMELINE LINE — animação ao entrar na viewport
+    ============================================================ */
+    function initTimelineLine() {
+      const timeline = document.getElementById('timeline');
+      if (!timeline) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            timeline.classList.add('line-visible');
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+
+      observer.observe(timeline);
+    }
+
+  </script>
+
+</body>
+</html>
