@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>i9ai — Capa WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+      gap: 24px;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 8px 48px rgba(108,99,255,0.4);
+      border-radius: 4px;
+    }
+    p {
+      color: rgba(255,255,255,0.45);
+      font-size: 13px;
+    }
+    button {
+      padding: 14px 40px;
+      background: #6C63FF;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    button:hover { background: #5a52e0; }
+  </style>
+</head>
+<body>
+
+<canvas id="c" width="590" height="340"></canvas>
+<button onclick="download()">⬇ Baixar PNG (590 × 340)</button>
+<p>Abrir no Chrome ou Edge para melhor resultado de fonte</p>
+
+<script>
+// Aguarda a fonte carregar antes de desenhar
+document.fonts.ready.then(drawCover);
+
+function drawCover() {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 590, H = 340;
+
+  // ── FUNDO ─────────────────────────────────────────────────────────────────
+  ctx.fillStyle = '#050508';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grade sutil (igual ao hero do site)
+  ctx.strokeStyle = 'rgba(0, 212, 255, 0.035)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 30) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += 30) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Orb roxo — canto superior esquerdo
+  const g1 = ctx.createRadialGradient(-60, -40, 0, -60, -40, 380);
+  g1.addColorStop(0, 'rgba(108, 99, 255, 0.42)');
+  g1.addColorStop(1, 'rgba(108, 99, 255, 0)');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+  // Orb ciano — canto direito
+  const g2 = ctx.createRadialGradient(660, 100, 0, 660, 100, 320);
+  g2.addColorStop(0, 'rgba(0, 212, 255, 0.28)');
+  g2.addColorStop(1, 'rgba(0, 212, 255, 0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  // Orb magenta — fundo inferior
+  const g3 = ctx.createRadialGradient(295, 420, 0, 295, 420, 250);
+  g3.addColorStop(0, 'rgba(255, 60, 172, 0.22)');
+  g3.addColorStop(1, 'rgba(255, 60, 172, 0)');
+  ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+
+  // Radial central suave
+  const g4 = ctx.createRadialGradient(295, 170, 0, 295, 170, 240);
+  g4.addColorStop(0, 'rgba(108, 99, 255, 0.09)');
+  g4.addColorStop(1, 'rgba(108, 99, 255, 0)');
+  ctx.fillStyle = g4; ctx.fillRect(0, 0, W, H);
+
+  // ── REDE DE PARTÍCULAS ────────────────────────────────────────────────────
+  const pts = [
+    [28,42],[90,18],[170,55],[250,22],[340,45],[420,15],[510,38],[560,80],
+    [45,110],[130,88],[210,130],[300,95],[390,115],[475,78],[555,145],
+    [18,185],[80,200],[160,170],[240,210],[320,180],[410,195],[490,160],[572,220],
+    [35,258],[105,280],[195,250],[275,290],[365,260],[445,278],[530,250],
+    [60,320],[140,308],[230,325],[310,315],[400,305],[480,322],[558,298],
+  ];
+
+  // Linhas de conexão
+  ctx.strokeStyle = 'rgba(108, 99, 255, 0.13)';
+  ctx.lineWidth = 0.7;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.globalAlpha = (1 - dist / 120) * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(pts[i][0], pts[i][1]);
+        ctx.lineTo(pts[j][0], pts[j][1]);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Nós
+  for (const [x, y] of pts) {
+    ctx.beginPath();
+    ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(108, 99, 255, 0.7)';
+    ctx.fill();
+  }
+
+  // ── LOGO SVG (eneágono) ───────────────────────────────────────────────────
+  const PAD_RIGHT = 24, PAD_TOP = 18;
+  const LOGO_SIZE = 52;
+  const logoX = W - PAD_RIGHT - LOGO_SIZE;
+  const logoY = PAD_TOP;
+  const s = LOGO_SIZE / 360; // escala: viewBox 360→52px
+
+  ctx.save();
+  ctx.translate(logoX, logoY);
+  ctx.scale(s, s);
+
+  // Círculo externo
+  ctx.beginPath();
+  ctx.arc(180, 180, 160, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1 / s;
+  ctx.stroke();
+
+  // Triângulo central roxo
+  ctx.beginPath();
+  ctx.moveTo(180, 20); ctx.lineTo(234.7, 330.4); ctx.lineTo(125.3, 330.4);
+  ctx.closePath();
+  ctx.fillStyle = '#6C63FF';
+  ctx.fill();
+
+  // Eneágono
+  ctx.beginPath();
+  ctx.moveTo(180, 20);
+  [[282.8,57.4],[337.6,152.2],[318.6,260],[234.7,330.4],[125.3,330.4],[41.4,260],[22.4,152.2],[77.2,57.4]]
+    .forEach(([px,py]) => ctx.lineTo(px, py));
+  ctx.closePath();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 2 / s;
+  ctx.stroke();
+
+  // Diagonais
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1.2 / s;
+  [[282.8,57.4],[337.6,152.2],[318.6,260],[234.7,330.4],[125.3,330.4],[41.4,260],[22.4,152.2],[77.2,57.4]]
+    .forEach(([px,py]) => {
+      ctx.beginPath(); ctx.moveTo(180, 20); ctx.lineTo(px, py); ctx.stroke();
+    });
+
+  // Vértices
+  ctx.fillStyle = '#6C63FF';
+  [[180,20,5],[282.8,57.4,4],[337.6,152.2,4],[318.6,260,4],[234.7,330.4,4],[125.3,330.4,4],[41.4,260,4],[22.4,152.2,4],[77.2,57.4,4]]
+    .forEach(([px,py,r]) => { ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill(); });
+
+  ctx.restore();
+
+  // ── WORDMARK "i9AI" ───────────────────────────────────────────────────────
+  const FONT_SIZE = 38;
+  ctx.font = `800 ${FONT_SIZE}px 'Space Grotesk', 'Arial Black', sans-serif`;
+  ctx.textBaseline = 'middle';
+
+  const WORD_Y = logoY + LOGO_SIZE / 2;           // alinhado ao centro do logo
+  const i9w = ctx.measureText('i9').width;
+  const AIw = ctx.measureText('AI').width;
+  const GAP = 10;                                  // gap entre wordmark e logo
+  const wordRight = logoX - GAP;                   // wordmark termina aqui
+  const wordLeft = wordRight - i9w - AIw;
+
+  // "i9" — branco
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('i9', wordLeft, WORD_Y);
+
+  // "AI" — gradiente roxo → ciano
+  const gText = ctx.createLinearGradient(wordLeft + i9w, 0, wordLeft + i9w + AIw, 0);
+  gText.addColorStop(0, '#6C63FF');
+  gText.addColorStop(1, '#00D4FF');
+  ctx.fillStyle = gText;
+  ctx.fillText('AI', wordLeft + i9w, WORD_Y);
+}
+
+function download() {
+  const canvas = document.getElementById('c');
+  const link = document.createElement('a');
+  link.download = 'i9ai-capa-whatsapp.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>

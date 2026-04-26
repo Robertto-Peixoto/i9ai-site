@@ -55,9 +55,9 @@
 
     ::selection { background: rgba(108, 99, 255, 0.4); color: #fff; }
 
-    a { text-decoration: none; color: inherit; }
+    a { text-decoration: none; color: inherit; touch-action: manipulation; }
     ul { list-style: none; }
-    button { font-family: var(--font-body); border: none; cursor: none; }
+    button { font-family: var(--font-body); border: none; cursor: none; touch-action: manipulation; }
     img { max-width: 100%; display: block; }
 
     /* Focus visible */
@@ -482,15 +482,13 @@
       pointer-events: none;
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      max-width: 900px;
-      margin: 0 auto;
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 40px;
     }
-
-    /* Powered badge */
     .hero-badge {
       display: inline-flex;
       align-items: center;
@@ -501,11 +499,12 @@
       background: rgba(108, 99, 255, 0.08);
       font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--color-text-secondary);
       margin-bottom: 32px;
       position: relative;
       overflow: hidden;
+      white-space: nowrap;
     }
 
 
@@ -610,7 +609,7 @@
       50% { opacity: 0; }
     }
 
-    .hero-cta { margin-bottom: 48px; }
+    .hero-cta { margin-bottom: 0; }
 
     /* Scroll indicator */
     .scroll-indicator {
@@ -1309,46 +1308,621 @@
     }
 
     @media (max-width: 768px) {
+      /* --- Cursor: garantir pointer em todos elementos touch --- */
+      body { cursor: auto !important; }
+      button, a, .tab-btn, .segment-pill, .btn, .cta-btn,
+      .btn-nav-whatsapp, .btn-whatsapp, .social-link, .service-card,
+      .opp-card, .diferencial-card { cursor: pointer !important; }
+
+      #cursor, #cursor-follower { display: none !important; }
+
+      /* --- Navbar --- */
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
 
-      #hero { padding: 100px 0 60px; }
-      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      /* --- Hero --- */
+      #hero { padding: 90px 0 60px; }
 
-      #all-in-one, #oportunidades, #como-trabalhamos, #diferenciais, #cta { padding: 80px 0; }
+      .hero-title {
+        font-size: clamp(2rem, 9vw, 3.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
 
+      /* Evita quebra forçada no meio da frase */
+      .hero-title br { display: none; }
+
+      .hero-badge {
+        font-size: 0.72rem;
+        padding: 6px 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 4px;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.5;
+      }
+
+      .hero-subtitle {
+        font-size: 0.975rem;
+        margin-bottom: 28px;
+      }
+
+      .hero-segments { gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+      .segment-pill {
+        padding: 10px 18px;
+        font-size: 0.85rem;
+        min-height: 44px;
+      }
+
+      /* Orbs menos intrusivos no mobile */
+      .orb-1 { width: 300px; height: 300px; opacity: 0.2; }
+      .orb-2 { width: 250px; height: 250px; opacity: 0.18; }
+      .orb-3 { width: 200px; height: 200px; opacity: 0.15; }
+
+      /* --- Seções --- */
+      #all-in-one, #oportunidades, #como-trabalhamos, #diferenciais, #cta { padding: 72px 0; }
+
+      .section-title { text-wrap: balance; }
+      .section-header { margin-bottom: 48px; }
+
+      /* --- Cards de serviço --- */
       .services-row--3,
       .services-row--2 { grid-template-columns: 1fr; }
 
-      .opp-grid { grid-template-columns: 1fr; }
-      .tabs-nav { flex-wrap: wrap; justify-content: center; }
+      /* Remover backdrop-filter nos cards (performance mobile) */
+      .service-card, .opp-card, .timeline-quote, .diferencial-card, .mobile-menu {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
 
-      .timeline { grid-template-columns: 1fr; gap: 32px; }
-      .timeline-item { text-align: left; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-      .timeline-number { font-size: 2.5rem; min-width: auto; }
-      .timeline-title { letter-spacing: 0.05em; }
+      .service-card { padding: 24px 20px; border-radius: 16px; }
+      .service-card:hover { transform: none; }
 
-      .diferenciais-grid { grid-template-columns: 1fr; }
+      /* --- Tabs --- */
+      .tabs-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        border-radius: 14px;
+        padding: 4px;
+        gap: 0;
+      }
 
+      .tab-btn {
+        padding: 12px 8px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        min-height: 44px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      /* --- Oportunidades --- */
+      .opp-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .opp-card {
+        padding: 20px 18px;
+        border-radius: 14px;
+        gap: 0;
+      }
+
+      .opp-card:hover { transform: none; }
+
+      /* --- Timeline --- */
+      .timeline { grid-template-columns: 1fr; gap: 16px; }
+
+      .timeline-item {
+        text-align: left;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 16px;
+        row-gap: 4px;
+        align-items: start;
+        padding: 20px;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+      }
+
+      .timeline-number {
+        font-size: 2rem;
+        grid-row: 1 / 3;
+        align-self: center;
+        min-width: auto;
+      }
+
+      .timeline-title {
+        letter-spacing: 0.04em;
+        font-size: 0.9rem;
+        align-self: end;
+      }
+
+      .timeline-desc {
+        grid-column: 2;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      .timeline-quote { padding: 24px 20px; }
+
+      .timeline-quote::before { font-size: 5rem; top: -10px; left: 12px; }
+
+      /* --- Diferenciais --- */
+      .diferenciais-grid { grid-template-columns: 1fr; gap: 12px; }
+      .diferencial-card { padding: 24px 20px; border-radius: 16px; }
+      .diferencial-card:hover { transform: none; }
+      .diferencial-stat { font-size: 2.2rem; }
+
+      /* --- CTA --- */
+      .cta-title { font-size: clamp(2rem, 8vw, 3rem); }
+      .cta-desc { font-size: 1rem; }
+      .cta-whatsapp-icon { width: 64px; height: 64px; margin-bottom: 24px; }
+      .cta-whatsapp-icon svg { width: 32px; height: 32px; }
+      .cta-btn { padding: 16px 32px; font-size: 0.95rem; }
+
+      /* --- Footer --- */
       .footer-grid { grid-template-columns: 1fr; gap: 32px; }
       .footer-brand { grid-column: span 1; }
       .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-
-      .timeline-quote { padding: 28px 24px; }
-
-      #cursor, #cursor-follower { display: none; }
-      body { cursor: auto; }
-      button, a { cursor: pointer; }
+      #footer { padding: 60px 0 100px; /* espaço para FAB */ }
     }
 
     @media (max-width: 480px) {
       .container { padding: 0 16px; }
-      .hero-segments { gap: 8px; }
-      .segment-pill { padding: 8px 16px; font-size: 0.82rem; }
-      .btn { padding: 12px 22px; font-size: 0.88rem; }
-      .hero-badge { font-size: 0.72rem; padding: 6px 14px; letter-spacing: 0.03em; }
-      #all-in-one, #oportunidades, #como-trabalhamos, #diferenciais, #cta { padding: 60px 0; }
+      .hero-title { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+      .hero-badge { max-width: 240px; font-size: 0.68rem; }
+      .btn { padding: 12px 22px; font-size: 0.88rem; min-height: 44px; }
+      .btn-whatsapp { padding: 14px 24px; }
+      #all-in-one, #oportunidades, #como-trabalhamos, #diferenciais, #cta { padding: 56px 0; }
+      .section-header { margin-bottom: 36px; }
+    }
+
+    /* ============================================================
+       FLOATING WHATSAPP BUTTON (mobile only)
+    ============================================================ */
+    .whatsapp-fab {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .whatsapp-fab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 900;
+        background: linear-gradient(135deg, #00c853, #00e676);
+        color: #050508;
+        font-family: var(--font-heading);
+        font-size: 0.92rem;
+        font-weight: 700;
+        padding: 14px 28px;
+        border-radius: 100px;
+        box-shadow: 0 4px 24px rgba(0, 200, 83, 0.5), 0 2px 8px rgba(0,0,0,0.3);
+        white-space: nowrap;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .whatsapp-fab svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      .whatsapp-fab:active {
+        transform: translateX(-50%) scale(0.96);
+      }
+
+      .whatsapp-fab.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-50%) translateY(20px);
+      }
+    }
+
+    /* ============================================================
+       HERO — 2 COLUNAS COM TERMINAL
+    ============================================================ */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    /* Título menor no layout 2-col para não estourar a coluna */
+    .hero-text .hero-title {
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+
+    .hero-text .hero-subtitle {
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 100%;
+    }
+
+    .hero-text .hero-badge {
+      margin-bottom: 20px;
+    }
+
+    .hero-text .hero-cta .btn-whatsapp {
+      white-space: nowrap;
+    }
+
+    .hero-text {
+      text-align: left;
+    }
+
+    .hero-text .hero-badge { margin-left: 0; margin-right: 0; }
+
+    .hero-text .hero-segments { justify-content: flex-start; }
+
+    .hero-text .scroll-indicator { align-items: flex-start; }
+
+    /* Hero bottom — pills + CTA + explorar centralizados abaixo do grid */
+    .hero-bottom {
+      text-align: center;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-bottom .hero-segments {
+      justify-content: center;
+      margin-bottom: 0;
+      flex-wrap: nowrap;
+    }
+
+    .hero-bottom .hero-cta .btn {
+      white-space: nowrap;
+    }
+
+    .hero-bottom .hero-cta {
+      margin-bottom: 0;
+    }
+
+    .hero-bottom .scroll-indicator {
+      align-items: center;
+    }
+
+    /* Terminal */
+    .hero-terminal {
+      background: #08080f;
+      border: 1px solid rgba(108, 99, 255, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(108, 99, 255, 0.15), 0 20px 60px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+    }
+
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .terminal-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dot.red   { background: #ff5f57; }
+    .terminal-dot.yellow{ background: #febc2e; }
+    .terminal-dot.green { background: #28c840; }
+
+    .terminal-title {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      margin-left: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .terminal-body {
+      padding: 20px 20px 24px;
+      font-family: 'Courier New', 'Monaco', monospace;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      min-height: 240px;
+    }
+
+    .t-prompt { color: var(--color-accent-primary); }
+    .t-cmd    { color: #e8e8ff; }
+    .t-info   { color: rgba(255,255,255,0.4); }
+    .t-ok     { color: var(--color-accent-green); }
+    .t-cyan   { color: var(--color-accent-secondary); }
+    .t-hot    { color: var(--color-accent-hot); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--color-accent-primary);
+      vertical-align: middle;
+      animation: blinkCursor 0.8s step-end infinite;
+      margin-left: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-text { text-align: center; }
+      .hero-text .hero-badge { margin-left: auto; margin-right: auto; }
+      .hero-text .hero-segments { justify-content: center; }
+      .hero-text .scroll-indicator { align-items: center; }
+      .hero-terminal { max-width: 520px; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-terminal { display: none; }
+      .hero-text { text-align: center; }
+      .hero-text .hero-badge { margin-left: auto; margin-right: auto; max-width: 280px; }
+      .hero-text .hero-segments { justify-content: center; }
+      .hero-text .scroll-indicator { align-items: center; }
+      .hero-bottom { margin-top: 24px; }
+    }
+
+    /* ============================================================
+       TICKER INFINITO
+    ============================================================ */
+    .ticker-strip {
+      padding: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(0,212,255,0.06));
+      border-top: 1px solid rgba(108,99,255,0.2);
+      border-bottom: 1px solid rgba(0,212,255,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-strip::before,
+    .ticker-strip::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ticker-strip::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--color-bg-primary), transparent);
+    }
+
+    .ticker-strip::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--color-bg-primary), transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 28s linear infinite;
+    }
+
+    .ticker-track:hover { animation-play-state: paused; }
+
+    @keyframes tickerScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 32px;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-item strong {
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+    }
+
+    .ticker-sep {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--color-accent-primary);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CARDS CAROUSEL (MOBILE SWIPE)
+    ============================================================ */
+    @media (max-width: 768px) {
+      .services-wrapper {
+        /* Flattens all rows into a single scroll track */
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 0 16px 16px;
+        margin: 0 -16px;
+        scrollbar-width: none;
+      }
+
+      .services-wrapper::-webkit-scrollbar { display: none; }
+
+      .services-row {
+        display: contents; /* dissolve row containers */
+      }
+
+      .services-row--center {
+        display: contents;
+      }
+
+      .service-card {
+        flex: 0 0 82%;
+        scroll-snap-align: center;
+        min-width: 0;
+      }
+
+      .service-card.featured {
+        flex: 0 0 88%;
+      }
+
+      /* Carousel dots indicator */
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 16px;
+      }
+
+      .carousel-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.15);
+        transition: all 0.3s ease;
+      }
+
+      .carousel-dot.active {
+        width: 18px;
+        border-radius: 3px;
+        background: var(--color-accent-primary);
+      }
+    }
+
+    @media (min-width: 769px) {
+      .carousel-dots { display: none; }
+    }
+
+    /* ============================================================
+       FAQ ACCORDION
+    ============================================================ */
+    #faq {
+      padding: 140px 0;
+      background: var(--color-bg-secondary);
+      position: relative;
+    }
+
+    #faq::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-primary), transparent);
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color var(--transition-base);
+    }
+
+    .faq-item.open {
+      border-color: rgba(108, 99, 255, 0.35);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      min-height: 64px;
+      transition: color var(--transition-fast);
+    }
+
+    .faq-question:hover { color: #fff; }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+    }
+
+    .faq-chevron svg {
+      width: 12px; height: 12px;
+      stroke: rgba(255,255,255,0.5);
+      stroke-width: 2;
+      transition: stroke var(--transition-fast);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--color-accent-primary);
+      border-color: var(--color-accent-primary);
+    }
+
+    .faq-item.open .faq-chevron svg { stroke: #fff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 24px;
+      font-size: 0.925rem;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 768px) {
+      #faq { padding: 72px 0; }
+      .faq-question { font-size: 0.92rem; padding: 16px 18px; min-height: 56px; }
+      .faq-answer-inner { padding: 0 18px 20px; }
     }
 
     /* ============================================================
@@ -1371,6 +1945,18 @@
   <!-- CURSOR PERSONALIZADO -->
   <div id="cursor" aria-hidden="true"></div>
   <div id="cursor-follower" aria-hidden="true"></div>
+
+  <!-- FLOATING WHATSAPP FAB (mobile only) -->
+  <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
+     class="whatsapp-fab"
+     id="whatsappFab"
+     aria-label="Iniciar conversa no WhatsApp"
+     target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Falar no WhatsApp
+  </a>
 
   <!-- ============================================================
        SEÇÃO: NAVBAR
@@ -1461,32 +2047,49 @@
     <div class="container">
       <div class="hero-content">
 
-        <div class="hero-badge fade-up" aria-label="Proposta de valor">
-          <span class="badge-dot" aria-hidden="true"></span>
-          IA de última geração — Resultados reais — Todo o Brasil
+        <!-- COLUNA ESQUERDA: texto -->
+        <div class="hero-text">
+          <div class="hero-badge fade-up" aria-label="Proposta de valor">
+            <span class="badge-dot" aria-hidden="true"></span>
+            IA de última geração — Resultados reais — Todo o Brasil
+          </div>
+
+          <h1 class="hero-title fade-up fade-up-delay-1">
+            Transformando realidades com
+            <span class="ai-word">IA</span> sob medida para
+            <span class="typewriter-container">
+              <span id="typewriter-text">você</span><span class="cursor-blink" aria-hidden="true"></span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle fade-up fade-up-delay-2">
+            A i9ai converte sua dor em solução — para <strong>pessoas, empresas e governos</strong>.
+            Tecnologia de ponta, entrega sob medida.
+          </p>
         </div>
 
-        <h1 class="hero-title fade-up fade-up-delay-1">
-          Transformando realidades com<br>
-          <span class="ai-word">IA</span> sob medida para
-          <span class="typewriter-container">
-            <span id="typewriter-text">você</span><span class="cursor-blink" aria-hidden="true"></span>
-          </span>
-        </h1>
+        <!-- COLUNA DIREITA: terminal animado -->
+        <div class="hero-terminal fade-up fade-up-delay-2" aria-hidden="true">
+          <div class="terminal-topbar">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">i9ai — diagnóstico.sh</span>
+          </div>
+          <div class="terminal-body" id="terminalBody"></div>
+        </div>
 
-        <p class="hero-subtitle fade-up fade-up-delay-2">
-          Desbloqueie o poder ilimitado da Inteligência Artificial.
-          A i9ai converte sua dor em solução — para <strong>pessoas, empresas e governos</strong>.
-          Tecnologia de ponta, entrega sob medida e compromisso real com o seu resultado.
-        </p>
+      </div><!-- /hero-content grid -->
 
-        <div class="hero-segments fade-up fade-up-delay-3" role="list" aria-label="Públicos atendidos">
+      <!-- ABAIXO DO GRID: pills + CTA + explorar centralizados -->
+      <div class="hero-bottom fade-up fade-up-delay-3">
+        <div class="hero-segments" role="list" aria-label="Públicos atendidos">
           <span class="segment-pill" role="listitem">Pessoas</span>
           <span class="segment-pill" role="listitem">Empresas</span>
           <span class="segment-pill" role="listitem">Governos</span>
         </div>
 
-        <div class="hero-cta fade-up fade-up-delay-4">
+        <div class="hero-cta">
           <a href="https://wa.me/5584987012471?text=Olá!%20Quero%20conhecer%20as%20soluções%20da%20i9ai.%20Minha%20dor%20é..."
              class="btn btn-whatsapp"
              aria-label="Contar minha dor no WhatsApp"
@@ -1496,14 +2099,52 @@
           </a>
         </div>
 
-        <div class="scroll-indicator fade-up fade-up-delay-5" aria-hidden="true">
+        <div class="scroll-indicator" aria-hidden="true">
           <span>Explorar</span>
           <div class="scroll-arrow"></div>
         </div>
-
       </div>
     </div>
   </section>
+
+  <!-- TICKER INFINITO -->
+  <div class="ticker-strip" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item"><strong>Automação Inteligente</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Agentes de IA</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Análise de Dados</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>IA para Governos</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Desenvolvimento Sob Medida</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Diagnóstico Gratuito</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Todo o Brasil</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Resultado Real</strong></span>
+      <span class="ticker-sep"></span>
+      <!-- duplicado para loop infinito -->
+      <span class="ticker-item"><strong>Automação Inteligente</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Agentes de IA</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Análise de Dados</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>IA para Governos</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Desenvolvimento Sob Medida</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Diagnóstico Gratuito</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Todo o Brasil</strong></span>
+      <span class="ticker-sep"></span>
+      <span class="ticker-item"><strong>Resultado Real</strong></span>
+      <span class="ticker-sep"></span>
+    </div>
+  </div>
 
   <!-- ============================================================
        SEÇÃO: ALL-IN-ONE
@@ -1570,6 +2211,16 @@
         </div>
 
       </div>
+
+      <!-- Indicador de carrossel (mobile only) -->
+      <div class="carousel-dots" id="carouselDots" aria-hidden="true">
+        <div class="carousel-dot active"></div>
+        <div class="carousel-dot"></div>
+        <div class="carousel-dot"></div>
+        <div class="carousel-dot"></div>
+        <div class="carousel-dot"></div>
+      </div>
+
     </div>
   </section>
 
@@ -1825,6 +2476,99 @@
   </section>
 
   <!-- ============================================================
+       SEÇÃO: FAQ
+  ============================================================ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+
+      <div class="section-header">
+        <h2 class="section-title fade-up" id="faq-title">
+          Perguntas <span class="gradient-text">frequentes</span>
+        </h2>
+        <p class="section-subtitle fade-up fade-up-delay-2">
+          Tudo que você precisa saber antes de dar o primeiro passo.
+        </p>
+      </div>
+
+      <div class="faq-list fade-up fade-up-delay-2">
+
+        <div class="faq-item open">
+          <button class="faq-question" aria-expanded="true">
+            Como funciona o primeiro contato?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Simples: você manda uma mensagem no WhatsApp contando sua dor — o que te trava, o que quer resolver. Sem formulários complexos, sem reunião de qualificação. Em seguida, nossa equipe faz um diagnóstico e agenda uma reunião pelo Google Meet para apresentar a solução.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Preciso ter conhecimento técnico em IA?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Não. A i9ai traduz a tecnologia para a sua realidade. Nossa missão é simplificar, não complicar. Se você sabe qual é o seu problema, a gente cuida do resto — da estratégia à entrega.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Quanto tempo leva para ver resultados?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Depende do escopo, mas muitos clientes percebem mudanças em semanas — não meses. Começamos sempre pela entrega de maior impacto imediato, para que o resultado seja visível o mais rápido possível.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            A i9ai atende empresas de qual tamanho?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              De autônomos e pequenos negócios a grandes corporações — e também órgãos públicos municipais, estaduais e federais. Se você tem uma dor real, a i9ai tem uma solução sob medida para o seu contexto.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Quais tecnologias de IA vocês utilizam?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Trabalhamos com as melhores tecnologias disponíveis no mercado — sem amarrar o cliente a uma única plataforma ou fornecedor. A escolha da ferramenta é sempre guiada pelo problema a resolver, não pelo que está na moda.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Como funciona o investimento?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Cada projeto tem seu escopo e orçamento definidos na Reunião de Alinhamento — depois do diagnóstico, com total transparência sobre o que será entregue e quando. Sem surpresas, sem cobranças ocultas.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        SEÇÃO: FOOTER
   ============================================================ -->
   <footer id="footer" role="contentinfo">
@@ -1915,12 +2659,16 @@
       initNavbar();
       initHamburger();
       initParticles();
+      initTerminal();
       initIntersectionObserver();
       initTypewriter();
       initTabs();
       initCounters();
       initSmoothScroll();
       initTimelineLine();
+      initFab();
+      initCarouselDots();
+      initFaq();
     }
 
     /* ============================================================
@@ -1989,12 +2737,21 @@
         document.body.style.overflow = open ? 'hidden' : '';
       }
 
-      btn.addEventListener('click', toggle);
+      btn.addEventListener('click', () => {
+        toggle();
+        // Esconder FAB quando menu estiver aberto
+        const fab = document.getElementById('whatsappFab');
+        if (fab) fab.classList.toggle('hidden', !open);
+      });
 
       // Close on link click
       menu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-          if (open) toggle();
+          if (open) {
+            toggle();
+            const fab = document.getElementById('whatsappFab');
+            if (fab) fab.classList.remove('hidden');
+          }
         });
       });
 
@@ -2005,11 +2762,17 @@
     }
 
     /* ============================================================
-       CANVAS PARTÍCULAS — rede neural
+       CANVAS PARTÍCULAS — rede neural (apenas desktop)
     ============================================================ */
     function initParticles() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
+
+      // Desabilitar em dispositivos touch para performance
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        canvas.style.display = 'none';
+        return;
+      }
 
       const ctx = canvas.getContext('2d');
       let width, height, particles = [];
@@ -2311,6 +3074,144 @@
           window.scrollTo({ top, behavior: 'smooth' });
         });
       });
+    }
+
+    /* ============================================================
+       TERMINAL ANIMADO — hero
+    ============================================================ */
+    function initTerminal() {
+      const body = document.getElementById('terminalBody');
+      if (!body) return;
+
+      const lines = [
+        { text: '$ i9ai --diagnostico', type: 'prompt', delay: 400 },
+        { text: '> Recebendo sua dor...', type: 'info', delay: 900 },
+        { text: '> Analisando contexto...', type: 'info', delay: 1600 },
+        { text: '> Mapeando oportunidades de IA...', type: 'info', delay: 2400 },
+        { text: '✓ Automação: economia de 70% do tempo', type: 'ok', delay: 3300 },
+        { text: '✓ Agente IA: atendimento 24/7', type: 'ok', delay: 3900 },
+        { text: '✓ Análise preditiva habilitada', type: 'ok', delay: 4500 },
+        { text: '> Gerando diagnóstico completo...', type: 'cyan', delay: 5400 },
+        { text: '✓ Diagnóstico pronto.', type: 'ok', delay: 6300 },
+        { text: '> Agendando reunião de alinhamento...', type: 'info', delay: 7000 },
+        { text: '✓ Pronto. Vamos transformar seu negócio.', type: 'hot', delay: 7900 },
+      ];
+
+      let timeouts = [];
+
+      function renderLine(line) {
+        const el = document.createElement('div');
+        el.className = 't-line';
+        const span = document.createElement('span');
+        span.className = 't-' + line.type;
+        span.textContent = line.text;
+        el.appendChild(span);
+        body.appendChild(el);
+        // Auto-scroll inside terminal
+        body.scrollTop = body.scrollHeight;
+      }
+
+      function run() {
+        body.innerHTML = '';
+        timeouts.forEach(clearTimeout);
+        timeouts = [];
+
+        // Add cursor placeholder
+        const cursorEl = document.createElement('div');
+        cursorEl.innerHTML = '<span class="t-cursor"></span>';
+        body.appendChild(cursorEl);
+
+        lines.forEach((line, i) => {
+          const t = setTimeout(() => {
+            // Remove cursor, add line, re-add cursor
+            if (cursorEl.parentNode) body.removeChild(cursorEl);
+            renderLine(line);
+            body.appendChild(cursorEl);
+          }, line.delay);
+          timeouts.push(t);
+        });
+
+        // Loop after last line
+        const loopDelay = lines[lines.length - 1].delay + 2800;
+        const loopT = setTimeout(run, loopDelay);
+        timeouts.push(loopT);
+      }
+
+      run();
+    }
+
+    /* ============================================================
+       CAROUSEL DOTS — cards de serviço (mobile)
+    ============================================================ */
+    function initCarouselDots() {
+      const wrapper = document.querySelector('.services-wrapper');
+      const dotsContainer = document.getElementById('carouselDots');
+      if (!wrapper || !dotsContainer) return;
+
+      if (!window.matchMedia('(max-width: 768px)').matches) return;
+
+      const dots = dotsContainer.querySelectorAll('.carousel-dot');
+      const cards = wrapper.querySelectorAll('.service-card');
+      if (!cards.length || !dots.length) return;
+
+      wrapper.addEventListener('scroll', () => {
+        const scrollLeft = wrapper.scrollLeft;
+        const cardWidth = cards[0].offsetWidth + 14; // gap
+        const index = Math.round(scrollLeft / cardWidth);
+        const clamped = Math.max(0, Math.min(index, dots.length - 1));
+        dots.forEach((d, i) => d.classList.toggle('active', i === clamped));
+      }, { passive: true });
+    }
+
+    /* ============================================================
+       FAQ ACCORDION
+    ============================================================ */
+    function initFaq() {
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-question');
+        if (!btn) return;
+
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+
+          // Close all
+          items.forEach(i => {
+            i.classList.remove('open');
+            const b = i.querySelector('.faq-question');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+
+          // Open clicked if it was closed
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       FLOATING WHATSAPP FAB — controle de visibilidade
+    ============================================================ */
+    function initFab() {
+      const fab = document.getElementById('whatsappFab');
+      if (!fab) return;
+
+      // Só ativo em mobile
+      if (!window.matchMedia('(max-width: 768px)').matches) return;
+
+      // Esconder FAB quando o botão hero CTA ou CTA final estiver visível
+      const heroSection = document.getElementById('hero');
+      const ctaSection = document.getElementById('cta');
+
+      const observer = new IntersectionObserver((entries) => {
+        const anyVisible = entries.some(e => e.isIntersecting);
+        fab.classList.toggle('hidden', anyVisible);
+      }, { threshold: 0.3 });
+
+      if (heroSection) observer.observe(heroSection);
+      if (ctaSection) observer.observe(ctaSection);
     }
 
     /* ============================================================

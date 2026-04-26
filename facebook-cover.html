@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>i9ai — Capa Facebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+      gap: 24px;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 8px 48px rgba(108,99,255,0.4);
+      border-radius: 4px;
+      max-width: 100%;
+    }
+    p { color: rgba(255,255,255,0.4); font-size: 13px; }
+    button {
+      padding: 14px 40px;
+      background: #6C63FF;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    button:hover { background: #5a52e0; }
+  </style>
+</head>
+<body>
+
+<canvas id="c" width="820" height="360"></canvas>
+<button onclick="download()">⬇ Baixar PNG alta resolução (1640 × 720)</button>
+<p>Abrir no Chrome ou Edge para melhor resultado de fonte</p>
+
+<script>
+document.fonts.ready.then(draw);
+
+function draw() {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 820, H = 360;
+
+  // Renderização 2× para alta resolução (retina/4K)
+  const SCALE = 2;
+  canvas.width  = W * SCALE;
+  canvas.height = H * SCALE;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(SCALE, SCALE);
+
+  // ── FUNDO ────────────────────────────────────────────────────────────────
+  ctx.fillStyle = '#050508';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grade sutil
+  ctx.strokeStyle = 'rgba(0, 212, 255, 0.035)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 30) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += 30) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Orb roxo — esquerda
+  const g1 = ctx.createRadialGradient(0, 0, 0, 0, 0, 420);
+  g1.addColorStop(0, 'rgba(108, 99, 255, 0.45)');
+  g1.addColorStop(1, 'rgba(108, 99, 255, 0)');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+  // Orb ciano — direita
+  const g2 = ctx.createRadialGradient(W + 60, H / 2, 0, W + 60, H / 2, 380);
+  g2.addColorStop(0, 'rgba(0, 212, 255, 0.3)');
+  g2.addColorStop(1, 'rgba(0, 212, 255, 0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  // Orb magenta — inferior centro
+  const g3 = ctx.createRadialGradient(W / 2, H + 60, 0, W / 2, H + 60, 280);
+  g3.addColorStop(0, 'rgba(255, 60, 172, 0.22)');
+  g3.addColorStop(1, 'rgba(255, 60, 172, 0)');
+  ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+
+  // Glow central
+  const g4 = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 300);
+  g4.addColorStop(0, 'rgba(108, 99, 255, 0.08)');
+  g4.addColorStop(1, 'rgba(108, 99, 255, 0)');
+  ctx.fillStyle = g4; ctx.fillRect(0, 0, W, H);
+
+  // ── PARTÍCULAS ────────────────────────────────────────────────────────────
+  const pts = [
+    [20,30],[100,15],[200,50],[320,20],[450,40],[580,18],[700,45],[800,25],
+    [40,100],[140,80],[260,110],[380,75],[510,95],[640,70],[760,100],
+    [15,180],[110,200],[220,170],[350,195],[480,175],[610,190],[740,165],[810,200],
+    [50,270],[160,255],[280,280],[410,260],[540,275],[670,255],[790,270],
+    [30,340],[130,325],[250,345],[370,330],[500,350],[630,335],[770,345],
+  ];
+
+  // Linhas
+  ctx.lineWidth = 0.7;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 130) {
+        ctx.globalAlpha = (1 - dist / 130) * 0.55;
+        ctx.strokeStyle = 'rgba(108, 99, 255, 1)';
+        ctx.beginPath();
+        ctx.moveTo(pts[i][0], pts[i][1]);
+        ctx.lineTo(pts[j][0], pts[j][1]);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Nós
+  for (const [x, y] of pts) {
+    ctx.beginPath();
+    ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(108, 99, 255, 0.75)';
+    ctx.fill();
+  }
+
+  // ── LOGO (superior esquerdo) ──────────────────────────────────────────────
+  const PAD = 28;
+  const LOGO_SIZE = 48;
+  const sc = LOGO_SIZE / 360;
+
+  ctx.save();
+  ctx.translate(PAD, PAD);
+  ctx.scale(sc, sc);
+
+  ctx.beginPath();
+  ctx.arc(180, 180, 160, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1 / sc; ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(180, 20); ctx.lineTo(234.7, 330.4); ctx.lineTo(125.3, 330.4);
+  ctx.closePath();
+  ctx.fillStyle = '#6C63FF'; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(180, 20);
+  [[282.8,57.4],[337.6,152.2],[318.6,260],[234.7,330.4],[125.3,330.4],[41.4,260],[22.4,152.2],[77.2,57.4]]
+    .forEach(([px,py]) => ctx.lineTo(px, py));
+  ctx.closePath();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 2 / sc; ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1.2 / sc;
+  [[282.8,57.4],[337.6,152.2],[318.6,260],[234.7,330.4],[125.3,330.4],[41.4,260],[22.4,152.2],[77.2,57.4]]
+    .forEach(([px,py]) => {
+      ctx.beginPath(); ctx.moveTo(180,20); ctx.lineTo(px,py); ctx.stroke();
+    });
+
+  ctx.fillStyle = '#6C63FF';
+  [[180,20,5],[282.8,57.4,4],[337.6,152.2,4],[318.6,260,4],[234.7,330.4,4],[125.3,330.4,4],[41.4,260,4],[22.4,152.2,4],[77.2,57.4,4]]
+    .forEach(([px,py,r]) => { ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill(); });
+
+  ctx.restore();
+
+  // ── WORDMARK "i9AI" (ao lado do logo) ────────────────────────────────────
+  const WM_SIZE = 30;
+  ctx.font = `800 ${WM_SIZE}px 'Space Grotesk', 'Arial Black', sans-serif`;
+  ctx.textBaseline = 'middle';
+
+  const i9w = ctx.measureText('i9').width;
+  const AIw = ctx.measureText('AI').width;
+  const wmX = PAD + LOGO_SIZE + 10;
+  const wmY = PAD + LOGO_SIZE / 2;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('i9', wmX, wmY);
+
+  const gWM = ctx.createLinearGradient(wmX + i9w, 0, wmX + i9w + AIw, 0);
+  gWM.addColorStop(0, '#6C63FF');
+  gWM.addColorStop(1, '#00D4FF');
+  ctx.fillStyle = gWM;
+  ctx.fillText('AI', wmX + i9w, wmY);
+
+  // ── FRASE PRINCIPAL ───────────────────────────────────────────────────────
+  // Linha 1: "Transformando Realidades com" — branco
+  // Linha 2: "IA sob Medida" — gradiente roxo→ciano (destaque)
+  // Linha 3: "para Pessoas, Empresas e Governos!" — secundário
+
+  const CX = W / 2;
+  const LINE_H = 58;
+  const BLOCK_TOP = 120;
+
+  // Linha 1
+  ctx.font = `800 46px 'Space Grotesk', 'Arial Black', sans-serif`;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('Transformando Realidades com', CX, BLOCK_TOP);
+
+  // Linha 2 — gradiente
+  ctx.font = `800 52px 'Space Grotesk', 'Arial Black', sans-serif`;
+  const line2 = 'IA sob Medida';
+  const line2W = ctx.measureText(line2).width;
+  const gLine2 = ctx.createLinearGradient(CX - line2W / 2, 0, CX + line2W / 2, 0);
+  gLine2.addColorStop(0, '#6C63FF');
+  gLine2.addColorStop(1, '#00D4FF');
+  ctx.fillStyle = gLine2;
+  ctx.fillText(line2, CX, BLOCK_TOP + LINE_H);
+
+  // Linha 3 — secundário
+  ctx.font = `600 28px 'Space Grotesk', 'Arial Black', sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.fillText('para Pessoas, Empresas e Governos!', CX, BLOCK_TOP + LINE_H * 2 + 10);
+
+  // Linha decorativa sob o texto
+  const lineY = BLOCK_TOP + LINE_H * 2 + 28;
+  const lineW = 120;
+  const gDeco = ctx.createLinearGradient(CX - lineW / 2, 0, CX + lineW / 2, 0);
+  gDeco.addColorStop(0, '#6C63FF');
+  gDeco.addColorStop(1, '#00D4FF');
+  ctx.strokeStyle = gDeco;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(CX - lineW / 2, lineY);
+  ctx.lineTo(CX + lineW / 2, lineY);
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+}
+
+function download() {
+  const link = document.createElement('a');
+  link.download = 'i9ai-capa-facebook.png';
+  link.href = document.getElementById('c').toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
