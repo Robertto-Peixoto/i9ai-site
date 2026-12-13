@@ -195,3 +195,39 @@ nav a.ativo{color:var(--acento)}
   .quem ul{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.js .surge{opacity:1;transform:none}.fixo,.etapas .trilho{transition:none}}
+
+/* Aviso de cookies: caixa no canto inferior direito, Aceitar / Rejeitar. */
+.aviso{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;width:min(380px,calc(100% - 40px));
+  padding:20px 22px;border-radius:18px;background:var(--superficie);color:var(--texto);border:1px solid var(--linha);border-top:4px solid var(--acento);
+  box-shadow:0 18px 44px rgb(23 22 26/.2);font:15px/1.55 var(--ui);transform:translateY(16px);opacity:0;transition:opacity .3s,transform .3s}
+.aviso.mostra{transform:none;opacity:1}
+.aviso p{margin:0 0 16px}
+.aviso a{color:var(--acento)}
+.aviso-botoes{display:flex;gap:10px}
+.aviso button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--acento);background:var(--acento);color:var(--sobre-acento);font:600 15px var(--ui);cursor:pointer}
+.aviso button.contorno{background:transparent;color:var(--acento)}
+.aviso button:hover{filter:brightness(1.08)}
+.aviso button:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+body.com-aviso .fixo{display:none}
+@media(max-width:760px){.aviso{right:12px;left:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom))}.aviso button{flex:1}}
+@media(prefers-reduced-motion:reduce){.aviso{transition:none}}
+
+/* Página de privacidade */
+.texto-legal{padding:56px 0 96px}
+.texto-legal .w{max-width:780px}
+.texto-legal h1{font-size:clamp(34px,6vw,48px)}
+.texto-legal h2{font-size:24px;margin-top:40px}
+.texto-legal p,.texto-legal li{font-size:17px}
+.texto-legal ul{padding-left:22px}
+.texto-legal .data{font:14px var(--ui);color:var(--texto-2)}
+.texto-legal .caixa{background:var(--superficie);border:1px solid var(--linha);border-radius:18px;padding:20px 24px;margin:24px 0}
+.texto-legal .caixa p{margin:.2em 0}
+.texto-legal table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);margin:16px 0}
+.texto-legal th,.texto-legal td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--linha)}
+.texto-legal th{color:var(--texto-2);font-weight:600}
+@media(max-width:560px){.texto-legal table,.texto-legal tbody,.texto-legal tr,.texto-legal td{display:block}.texto-legal thead{display:none}
+  .texto-legal tr{border-bottom:1px solid var(--linha);padding:8px 0}.texto-legal td{border:0;padding:4px 0}.texto-legal td:first-child{font-weight:600}
+  .t-dados td:nth-child(2)::before{content:"Dados: ";font-weight:600}.t-dados td:nth-child(3)::before{content:"Para quê: ";font-weight:600}.t-dados td:nth-child(4)::before{content:"Base legal: ";font-weight:600}}
+/* celular: corpo com 16px e contatos do encarregado fáceis de tocar, sem quebrar o telefone */
+@media(max-width:760px){.aviso,.texto-legal table{font-size:16px}
+  .texto-legal .caixa a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}}

@@ -13,9 +13,9 @@
 <link rel="icon" href="assets/marca/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/marca/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/marca/favicon/apple-touch-icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fontes/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fontes.css">
 <link rel="stylesheet" href="css/i9ai.css">
 <script>try{if(sessionStorage.getItem('i9ai-tema')==='escuro')document.documentElement.dataset.tema='escuro'}catch(e){}</script>
 </head>
@@ -198,12 +198,13 @@
 
 <footer><div class="w">
   <img src="assets/marca/i9ai-horizontal-cor-fundo-escuro.svg" alt="i9AI" width="740" height="244">
-  <span>i9AI · CNPJ 40.641.253/0001-69 · Natal/RN</span>
+  <span>i9AI · CNPJ 40.641.253/0001-69 · Natal/RN · <a href="privacidade.html">Política de Privacidade</a></span>
   <a href="https://wa.me/5584987012471?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20i9AI%20e%20quero%20conversar%20sobre%20IA.">WhatsApp +55 84 98701-2471</a>
 </div></footer>
 
 <a class="btn fixo" id="fixo" href="https://wa.me/5584987012471?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20i9AI%20e%20quero%20conversar%20sobre%20IA."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>Entrar em contato</a>
 
 <script src="js/site.js"></script>
+<script src="js/aviso.js" defer></script>
 </body>
 </html>

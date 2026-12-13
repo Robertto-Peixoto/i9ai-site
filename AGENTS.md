@@ -5,11 +5,14 @@
 Leia este arquivo antes de qualquer mudança. Ele substitui as regras do site antigo (roxo/ciano, Space Grotesk, partículas, digitação): nada disso vale mais.
 
 ## O que é
-Página única, estática, em HTML + CSS + JavaScript puro. Sem framework, sem build, sem dependências de JS externas. Única coisa externa: Google Fonts (Lora e Poppins).
+Página única, estática, em HTML + CSS + JavaScript puro. Sem framework, sem build, sem dependências de JS externas. Nada é carregado de fora: as fontes Lora e Poppins ficam em `assets/fontes/` (css/fontes.css). Não voltar a usar Google Fonts, CDNs ou scripts de terceiros.
 
 ```
 index.html                 a página inteira
+css/fontes.css             @font-face das fontes da marca (arquivos em assets/fontes/)
 css/i9ai.css               tokens da marca 2.1 + layout + animações
+js/aviso.js                aviso de cookies (Aceitar / Rejeitar), canto inferior direito
+privacidade.html           Política de Privacidade (LGPD)
 js/site.js                 tema, menu do celular, botão fixo, scrollspy, revelação, trilho do Método, luz da lanterna
 assets/marca/              logos (fundo claro e escuro), favicons, og-image
 assets/mascote/            mascote em SVG (apresentando, escudo; cristal e padrão estão inline no HTML)
@@ -62,3 +65,10 @@ Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, 
 - `main` publica o site (GitHub → Cloudflare). Trabalhe em branch e peça confirmação ao Roberto antes de mesclar ou enviar para `main`.
 - Conferir: tema claro ao abrir, troca para escuro, menu do celular, botão fixo, link do WhatsApp, console sem erros.
 - Não mexer em `.gitignore` nem em `sample_csv_accounts.csv`.
+- Só vai ao ar o que está liberado em `.assetsignore`. Página nova na raiz precisa entrar lá, senão dá 404.
+
+## Privacidade e cookies (LGPD)
+- Aviso no canto inferior direito (`js/aviso.js`), frase "Usamos cookies para garantir que você tenha a melhor experiência de navegação em nosso site.", botões Aceitar e Rejeitar. A escolha fica em `localStorage` (`i9ai-cookies`, com versão e data).
+- Hoje o site não usa cookies de rastreamento, analytics, pixels nem publicidade. Guarda só `i9ai-tema` (sessionStorage) e `i9ai-cookies`. Qualquer item novo tem de entrar na `privacidade.html`.
+- Se um dia entrar analytics, pixel, chat de terceiros ou formulário: só carregar depois de `window.i9aiConsentimento()==='aceito'` (ou do evento `i9ai:consentimento`), listar a ferramenta em `privacidade.html` (data no topo e seções 3, 4, 5 e 7) e mudar `VERSAO` em `js/aviso.js` para o aviso reaparecer. "Rejeitar" tem de funcionar de verdade.
+- Encarregado (DPO): Roberto Sergio Barbosa Peixoto · roberto.sbpeixoto@gmail.com · +55 84 98128-9184. Não trocar sem pedido do Roberto.
