@@ -69,4 +69,4 @@ Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, 
 - Aviso no canto inferior direito (`js/aviso.js`), frase "Usamos cookies para garantir que você tenha a melhor experiência de navegação em nosso site.", botões Aceitar e Rejeitar. A escolha fica em `localStorage` (`i9ai-cookies`, com versão e data).
 - Hoje o site não usa cookies de rastreamento, analytics, pixels nem publicidade. Guarda só `i9ai-tema` (sessionStorage) e `i9ai-cookies`. Qualquer item novo tem de entrar na `privacidade.html`.
 - Se um dia entrar analytics, pixel, chat de terceiros ou formulário: só carregar depois de `window.i9aiConsentimento()==='aceito'` (ou do evento `i9ai:consentimento`), listar a ferramenta em `privacidade.html` (data no topo e seções 3, 4, 5 e 7) e mudar `VERSAO` em `js/aviso.js` para o aviso reaparecer. "Rejeitar" tem de funcionar de verdade.
-- Encarregado (DPO): Roberto Sergio Barbosa Peixoto · roberto.sbpeixoto@gmail.com · +55 84 98128-9184. Não trocar sem pedido do Roberto.
+- Encarregado (DPO): Roberto Sergio Barbosa Peixoto · robertosbpeixoto@gmail.com · +55 84 98128-9184. Não trocar sem pedido do Roberto.
