@@ -1,0 +1,6 @@
+# Publica somente o site. Todo o resto da raiz fica fora do ar (.git, CLAUDE.md, AGENTS.md, CSV...).
+/*
+!/index.html
+!/css
+!/js
+!/assets
