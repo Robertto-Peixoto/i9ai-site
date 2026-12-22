@@ -51,6 +51,7 @@ wrangler.jsonc             configuração do Cloudflare: publica a raiz, filtrad
 - Personagens seguem o mouse (ou o toque) com física de mola, piscam e pulam no clique.
 - Com "reduzir movimento" ligado no sistema, tudo fica parado e a folha do topo aparece toda acesa.
 - Só é desenhado o que está na tela.
+- Cabeçalho sempre fixo no topo, no celular e no computador; ao rolar, ganha fundo escuro e fica com 64 px. No celular, depois do topo, ele mostra só logo e menu, porque o botão fixo de baixo já chama para o contato.
 - No celular: menu hambúrguer (fecha ao tocar num link ou no Esc) e botão fixo "Entrar em contato", que aparece depois do topo e some no contato.
 Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, cursor customizado.
 

@@ -28,8 +28,10 @@
   menu.addEventListener('click', () => abre(menu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', e => { if (!menu.contains(e.target) && (!secoes.contains(e.target) || e.target.closest('a'))) abre(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && secoes.classList.contains('aberto')) { abre(false); menu.focus(); } });
+  // Cabeçalho fixo: ganha fundo e fica mais baixo assim que a página rola.
+  const cabeca = $('header'), rolou = () => cabeca.classList.toggle('rolou', scrollY > 8); rolou(); addEventListener('scroll', rolou, { passive: true });
   // Botão fixo do celular: aparece depois do topo e some no contato.
-  const naVista = new Set(), fixo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? naVista.add(e.target) : naVista.delete(e.target)); $('#fixo').classList.toggle('mostra', !naVista.size); });
+  const naVista = new Set(), fixo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? naVista.add(e.target) : naVista.delete(e.target)); $('#fixo').classList.toggle('mostra', !naVista.size); cabeca.classList.toggle('sem-botao', !naVista.has(topo)); });
   [topo, $('#contato'), $('.rodape')].forEach(e => fixo.observe(e));
 
   if (!B) { acesa.style.webkitMask = acesa.style.mask = 'none'; $('.feixe').remove(); }
