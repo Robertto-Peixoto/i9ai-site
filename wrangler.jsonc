@@ -1,0 +1,6 @@
+{
+  // Site estático: a raiz é a pasta publicada. O .assetsignore decide o que vai ao ar.
+  "name": "i9ai-site",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "." }
+}
