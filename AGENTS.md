@@ -5,39 +5,41 @@
 Leia este arquivo antes de qualquer mudança. Ele substitui as regras do site antigo (roxo/ciano, Space Grotesk, partículas, digitação): nada disso vale mais.
 
 ## O que é
-Página única, estática, em HTML + CSS + JavaScript puro. Sem framework, sem build, sem dependências de JS externas. Nada é carregado de fora: as fontes Lora e Poppins ficam em `assets/fontes/` (css/fontes.css). Não voltar a usar Google Fonts, CDNs ou scripts de terceiros.
+Página única, estática, em HTML + CSS + JavaScript puro. Sem framework e sem build. A única biblioteca é a three.js, servida pelo próprio site. Nada é carregado de fora: as fontes Lora e Poppins ficam em `assets/fontes/` (css/fontes.css). Não voltar a usar Google Fonts, CDNs ou scripts de terceiros.
 
 ```
-index.html                 a página inteira
+index.html                 a página inicial
+css/inicio.css             visual da página inicial (cores da marca em variáveis no topo)
+js/personagens.js          personagens 3D: formas, rostos, molas, luz (three.js)
+js/pagina.js               lanterna, correções do rascunho, trilha do Método, turma, menu, botão fixo
+js/vendor/                 three.js 0.160.0 servido daqui (licença MIT ao lado)
+assets/personagens/        imagens que aparecem enquanto o 3D carrega ou se o aparelho não tiver WebGL
+privacidade.html           Política de Privacidade (LGPD), usa css/i9ai.css
 css/fontes.css             @font-face das fontes da marca (arquivos em assets/fontes/)
-css/i9ai.css               tokens da marca 2.1 + layout + animações
 js/aviso.js                aviso de cookies (Aceitar / Rejeitar), canto inferior direito
-privacidade.html           Política de Privacidade (LGPD)
-js/site.js                 tema, menu do celular, botão fixo, scrollspy, revelação, trilho do Método, luz da lanterna
-assets/marca/              logos (fundo claro e escuro), favicons, og-image
-assets/mascote/            mascote em SVG (apresentando, escudo; cristal e padrão estão inline no HTML)
+assets/marca/              logos, favicons, og-image
+assets/mascote/            mascote antigo em SVG, fora da página inicial
 ```
 
 ## Marca 2.1 (não inventar cores ou fontes)
 - Noite #17161A · Terracota #B5451B (acento no claro) · Âmbar #F0A04B (acento no escuro) · Cobre #E2823A · Argila #CB6129 · Café #241C17 · Grafite #5D554A · Névoa #A9A294 · Creme #F6F1E7 · Papel #FFFDF8.
-- Lora para títulos e textos. Poppins para interface, rótulos e botões. Inter e Space Grotesk saíram.
-- Use sempre as variáveis de `css/i9ai.css` (`--fundo`, `--texto`, `--acento`...). Nunca cor solta no HTML.
+- Página inicial toda em Poppins (títulos em 700). Lora fica na Política de Privacidade. Inter e Space Grotesk saíram.
+- Use as variáveis no topo de `css/inicio.css`. Nunca cor solta no HTML.
 - Frases oficiais: "Formamos pessoas. Implantamos IA com governança." e "AI First, humano no comando."
 - Método i9AI, nesta ordem: Diagnosticar, Formar, Pilotar, Governar, Escalar.
 
 ## Tema
-- O site abre SEMPRE no tema claro (`<html data-tema="claro">`).
-- O botão de lua/sol troca para o escuro e guarda a escolha só durante a visita (`sessionStorage`, chave `i9ai-tema`). Não trocar para `localStorage` nem seguir `prefers-color-scheme`.
+- A página inicial tem um visual só, sem botão de tema (topo escuro, faixas em âmbar, cobre e terracota).
+- A Política de Privacidade mantém o botão de lua/sol (`sessionStorage`, chave `i9ai-tema`).
 
 ## Seções (nesta ordem)
-1. Topo (`#hero`): frase oficial, explicação curta, botão "Entrar em contato".
-2. O que fazemos (`#o-que-fazemos`): formação, implantação, governança.
-3. Como funciona (`#como-funciona`): as 5 etapas do Método, com o trilho que acende ao rolar.
+1. Topo (`#topo`): título, botão e o rascunho com três erros que a lanterna do mascote revela. Os dados são fictícios e a página diz isso.
+2. O que fazemos (`#o-que-fazemos`): formação (livro), implantação (engrenagem), governança (carimbo).
+3. Como funciona (`#como-funciona`): as 5 etapas, com o mascote pulando de uma para outra.
 4. Para quem (`#para-quem`): pessoas, empresas, governo.
-5. Humano no comando: o compromisso de controle humano.
-6. Dúvidas (`#duvidas`): perguntas com `<details>`.
-7. Contato (`#contato`): última seção. Mascote acenando + botão.
-8. Rodapé: CNPJ 40.641.253/0001-69, Natal/RN, WhatsApp.
+5. Dúvidas (`#duvidas`): perguntas com `<details>`.
+6. Contato (`#contato`): botão e a turma de personagens.
+7. Rodapé: CNPJ, Natal/RN, frase oficial, Política de Privacidade.
 
 ## Regras de conteúdo
 - Um único tipo de botão de ação: "Entrar em contato", que abre o WhatsApp
@@ -47,15 +49,12 @@ assets/mascote/            mascote em SVG (apresentando, escudo; cristal e padr�
 - Textos curtos e diretos, em português do Brasil.
 - Mascote: no máximo 4 aparições na página. A pose com picareta NÃO é usada (lembra o mascote de outra empresa).
 
-## Animações aprovadas (discretas e com função)
-Todas ficam paradas quando o sistema pede "reduzir movimento".
-- Cabeçalho ganha sombra depois do topo; o link da seção atual fica destacado (scrollspy).
-- Blocos marcados com `.surge` aparecem suavemente ao entrar na tela.
-- Trilho do Método: a linha enche conforme a leitura; etapas lidas ficam marcadas, a atual em destaque.
-- Mascote do topo: lanterna e cristal brilham (SVG inline, classe `vivo`). No contato, ele acena e pisca quando a seção aparece.
-- No computador, a luz do topo segue o cursor.
-- No celular: menu hambúrguer (fecha ao tocar num link ou no Esc) e botão fixo "Entrar em contato" que aparece depois do topo e some na seção de contato.
-Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, cursor customizado, bibliotecas de animação.
+## Animações
+- Personagens seguem o mouse (ou o toque) com física de mola, piscam e pulam no clique.
+- Com "reduzir movimento" ligado no sistema, tudo fica parado e a folha do topo aparece toda acesa.
+- Só é desenhado o que está na tela.
+- No celular: menu hambúrguer (fecha ao tocar num link ou no Esc) e botão fixo "Entrar em contato", que aparece depois do topo e some no contato.
+Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, cursor customizado.
 
 ## Mobile
 - Testar sempre em 390 px de largura: sem rolagem horizontal, botões com pelo menos 44 px de altura, texto do corpo com no mínimo 16 px.
@@ -63,7 +62,7 @@ Não adicionar: partículas, efeito de digitação, parallax pesado, carrossel, 
 
 ## Antes de publicar
 - `main` publica o site (GitHub → Cloudflare). Trabalhe em branch e peça confirmação ao Roberto antes de mesclar ou enviar para `main`.
-- Conferir: tema claro ao abrir, troca para escuro, menu do celular, botão fixo, link do WhatsApp, console sem erros.
+- Conferir: correção dos três erros, menu do celular, botão fixo, link do WhatsApp, console sem erros.
 - Não mexer em `.gitignore` nem em `sample_csv_accounts.csv`.
 - Só vai ao ar o que está liberado em `.assetsignore`. Página nova na raiz precisa entrar lá, senão dá 404.
 
