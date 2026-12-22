@@ -17,7 +17,9 @@
     heroi?.alegra(n ? 1 : 3.2); heroi?.pula(n ? 3.4 : 5);
     if (!n) { cena.classList.add('pronto'); denovo.hidden = false; }
   };
-  erros.forEach((e, i) => e.addEventListener('click', () => corrige(i)));
+  // As áreas de toque dos erros se encostam: no dedo ou no mouse, vale o erro mais perto do ponto. No teclado (detail 0), o próprio.
+  const longe = (e, x, y) => { const r = e.getBoundingClientRect(); return Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); };
+  erros.forEach((e, i) => e.addEventListener('click', ev => corrige(ev.detail ? erros.reduce((m, o, k) => longe(o, ev.clientX, ev.clientY) < longe(erros[m], ev.clientX, ev.clientY) ? k : m, i) : i)));
   denovo.addEventListener('click', () => { [erros, gemeos].forEach(l => l.forEach((e, i) => { e.textContent = original[i]; e.classList.remove('ok'); })); cena.classList.remove('pronto'); denovo.hidden = true; atual = -1; nota.textContent = contagem(3); });
   $('#duvidas').addEventListener('toggle', e => { if (e.target.open) $$('#duvidas details').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
 
@@ -40,17 +42,27 @@
     heroi = new Bicho('mineiro');
     const lx = mola(120, 17), ly = mola(120, 17), facho = $('#facho'), poca = $('#poca'), grad = $('#g-facho'); let iniciou = false, focado = -1;
     erros.forEach((e, i) => { e.addEventListener('focus', () => { if (e.matches(':focus-visible')) focado = i; }); e.addEventListener('blur', () => focado = -1); });
-    let noTopo = false; topo.addEventListener('pointermove', () => noTopo = true); topo.addEventListener('pointerdown', () => noTopo = true); topo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') noTopo = false; });
+    let noTopo = false; topo.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { noTopo = true; toque = null; } }); topo.addEventListener('pointerleave', () => noTopo = false);
+    // Toque: a luz vai para onde o dedo encostou, acompanha o arrasto sobre o texto e fica lá. O ponto é guardado em relação ao topo,
+    // então rolar a página não desloca a luz, e o passeio automático não volta depois do primeiro toque.
+    let toque = null, arrasta = false, dedo = false; const texto = folha.querySelector('p');
+    const poe = e => { const r = topo.getBoundingClientRect(); toque = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    topo.addEventListener('pointerdown', e => dedo = e.pointerType !== 'mouse', true);
+    texto.addEventListener('pointerdown', e => { if (dedo) { arrasta = true; poe(e); } });
+    texto.addEventListener('pointermove', e => { if (arrasta) poe(e); });
+    for (const fim of ['pointerup', 'pointercancel']) addEventListener(fim, () => arrasta = false);
+    topo.addEventListener('click', e => { if (dedo && e.detail && !e.target.closest('header, .botao, .balao, .heroi')) poe(e); });
+    addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; toque = null; } }); let largura = innerWidth;
     const centro = e => { const r = e.getClientRects()[0]; return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
     let antes = performance.now();
     palco($('#heroi'), [heroi], { altura: 3.55, centro: 1.42, aoDesenhar(p, r) {
       const agora = performance.now(), dt = Math.min(.05, (agora - antes) / 1000), T = topo.getBoundingClientRect(); antes = agora;
       // Quem manda na luz: teclado, depois mouse, depois um passeio automático pelos erros.
       const livres = erros.filter(e => !e.classList.contains('ok')), roda = livres.length ? livres : erros;
-      const alvo = focado >= 0 ? centro(erros[focado]) : noTopo && agora - mouse.quando < 5000 ? mouse : centro(roda[calmo ? 0 : Math.floor(agora / 2800) % roda.length]);
+      const alvo = focado >= 0 ? centro(erros[focado]) : toque ? { x: toque.x + T.left, y: toque.y + T.top } : noTopo && agora - mouse.quando < 5000 ? mouse : centro(roda[calmo ? 0 : Math.floor(agora / 2800) % roda.length]);
       heroi.alvo = alvo; lx.alvo = alvo.x - T.left; ly.alvo = alvo.y - T.top;
       if (!iniciou || calmo) { lx.x = lx.alvo; ly.x = ly.alvo; iniciou = true; }
-      for (let k = 0; k < Math.round(dt * 120); k++) { lx.passo(1 / 120); ly.passo(1 / 120); }
+      for (let k = 0; k < Math.round(dt * 120); k++) { if (arrasta) for (const m of [lx, ly]) { m.x += (m.alvo - m.x) * .14; m.v = 0; } else { lx.passo(1 / 120); ly.passo(1 / 120); } }
       const l = B.naTela(heroi.lampada, p, r), ax = l.x - T.left, ay = l.y - T.top, x = lx.x, y = ly.x, R = T.width < 700 ? 84 : 122, d = Math.hypot(x - ax, y - ay);
       // Cone: duas retas que saem da lente e tangenciam o círculo de luz.
       const a = Math.atan2(y - ay, x - ax), q = 14, abre = d > R ? Math.acos(R / d) : 0, ponta = s => [x - Math.cos(a + s * abre) * R * .93, y - Math.sin(a + s * abre) * R * .93];
@@ -60,7 +72,7 @@
       // Converte o ponto para o sistema da folha, que é levemente girada.
       const f = acesa.getBoundingClientRect(), g = T.width < 700 ? 0 : -1.5 * Math.PI / 180, w = x + T.left - f.left - f.width / 2, h = y + T.top - f.top - f.height / 2;
       acesa.style.setProperty('--lx', w * Math.cos(g) - h * Math.sin(g) + acesa.offsetWidth / 2 + 'px'); acesa.style.setProperty('--ly', w * Math.sin(g) + h * Math.cos(g) + acesa.offsetHeight / 2 + 'px'); acesa.style.setProperty('--raio', R + 'px');
-      const perto = erros.findIndex(e => { const c = centro(e); return Math.hypot(c.x - T.left - x, c.y - T.top - y) < R * .55; });
+      const dist = erros.map(e => longe(e, x + T.left, y + T.top)), menor = Math.min(...dist), perto = menor < R * .3 ? dist.indexOf(menor) : -1;
       if (perto !== atual && faltam() && agora > segura) { atual = perto; if (perto < 0) nota.textContent = contagem(faltam()); else if (!erros[perto].classList.contains('ok')) nota.textContent = erros[perto].dataset.nota; }
     } });
     $('#heroi').addEventListener('click', () => { heroi.pula(); heroi.alegra(); });
