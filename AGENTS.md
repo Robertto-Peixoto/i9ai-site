@@ -19,6 +19,7 @@ css/fontes.css             @font-face das fontes da marca (arquivos em assets/fo
 js/aviso.js                aviso de cookies (Aceitar / Rejeitar), canto inferior direito
 assets/marca/              logos, favicons, og-image
 assets/mascote/            mascote antigo em SVG, fora da página inicial
+wrangler.jsonc             configuração do Cloudflare: publica a raiz, filtrada pelo .assetsignore
 ```
 
 ## Marca 2.1 (não inventar cores ou fontes)
