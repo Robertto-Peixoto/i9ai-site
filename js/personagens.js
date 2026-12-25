@@ -179,13 +179,18 @@ const Bichos = (() => {
 
   // Um só motor WebGL desenha todos os quadros e copia cada um para o <canvas> da sua seção.
   const palcos = [], visto = new IntersectionObserver(es => es.forEach(e => { e.target.palco.visivel = e.isIntersecting; if (e.isIntersecting) acorda(); }), { rootMargin: '80px' });
-  const palco = (tela, lista, { altura = 3.4, centro = 1.45, inclina = 4, aoDesenhar } = {}) => {
+  // Recebe um <canvas> ou uma caixa .palco. Na caixa, o canvas é criado aqui e passa do topo dela em FOLGA_DO_PULO (fração da altura):
+  // sem essa sobra, a borda do canvas corta a cabeça no pulo. A câmera enquadra só a caixa, então tamanho e posição não dependem da folga.
+  const FOLGA_DO_PULO = .35;
+  const palco = (caixa, lista, { altura = 3.4, centro = 1.45, inclina = 4, aoDesenhar } = {}) => {
+    const temCanvas = caixa.tagName === 'CANVAS', folga = temCanvas ? 0 : FOLGA_DO_PULO, tela = temCanvas ? caixa : caixa.appendChild(document.createElement('canvas'));
+    if (folga) tela.style.height = (1 + folga) * 100 + '%';
     const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 60), sol = new T.DirectionalLight('#fff3e0', 1.9), fundo = new T.DirectionalLight('#ffb27a', 1.5);
     const larg = Math.max(3, ...lista.map(b => Math.abs(b.raiz.position.x) + 2));
     sol.position.set(-3.5, 6.5, 6); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 5; sol.shadow.bias = -.0006; sol.shadow.normalBias = .06;
     Object.assign(sol.shadow.camera, { left: -larg, right: larg, top: 4, bottom: -3, near: 1, far: 22 }); fundo.position.set(5, 3, -4);
     cena.add(sol, fundo, new T.HemisphereLight('#fff6ea', '#c08a66', 1.05), ...lista.map(b => b.grupo));
-    const p = { tela, lista, cena, cam, altura, centro, inclina, aoDesenhar, ctx: tela.getContext('2d'), visivel: false }; tela.palco = p; palcos.push(p); visto.observe(tela); return p;
+    const p = { tela, caixa, folga, lista, cena, cam, altura, centro, inclina, aoDesenhar, ctx: tela.getContext('2d'), visivel: false }; tela.palco = p; palcos.push(p); visto.observe(tela); return p;
   };
   const v = new T.Vector3(); let anterior = 0, rodando = false, resto = 0;
   const naTela = (b, p, r) => { v.setFromMatrixPosition(b.matrixWorld).project(p.cam); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height }; };
@@ -197,10 +202,10 @@ const Bichos = (() => {
       const r = p.tela.getBoundingClientRect(), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (!W || !H) continue;
       if (p.tela.width !== W || p.tela.height !== H) { p.tela.width = W; p.tela.height = H; }
       const c = motor.domElement; if (c.width < W || c.height < H) motor.setSize(Math.max(c.width, W), Math.max(c.height, H), false);
-      p.cam.aspect = W / H; const d = p.altura / 2 / Math.tan(12 * Math.PI / 180), i = p.inclina * Math.PI / 180; p.cam.position.set(0, p.centro + Math.sin(i) * d, Math.cos(i) * d); p.cam.lookAt(0, p.centro, 0); p.cam.updateProjectionMatrix(); p.cam.updateMatrixWorld();
+      const faixa = H / (1 + p.folga); p.cam.aspect = W / faixa; p.cam.setViewOffset(W, faixa, 0, faixa - H, W, H); const d = p.altura / 2 / Math.tan(12 * Math.PI / 180), i = p.inclina * Math.PI / 180; p.cam.position.set(0, p.centro + Math.sin(i) * d, Math.cos(i) * d); p.cam.lookAt(0, p.centro, 0); p.cam.updateProjectionMatrix(); p.cam.updateMatrixWorld();
       for (const b of p.lista) { const q = naTela(b.tronco, p, r); if (!calmo) { b.olha(q.x, q.y, agora); for (let k = 0; k < n; k++) b.passo(1 / 120, t, agora); } b.aplica(calmo ? 0 : dt, calmo ? 0 : t); }
       motor.setViewport(0, 0, W, H); motor.setScissor(0, 0, W, H); motor.setClearColor(0, 0); motor.clear(); motor.render(p.cena, p.cam);
-      p.ctx.clearRect(0, 0, W, H); p.ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H); p.tela.classList.add('vivo'); p.aoDesenhar?.(p, r);
+      p.ctx.clearRect(0, 0, W, H); p.ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H); p.caixa.classList.add('vivo'); p.aoDesenhar?.(p, r);
     }
     calmo ? rodando = false : requestAnimationFrame(quadro);
   };
