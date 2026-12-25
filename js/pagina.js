@@ -81,7 +81,7 @@
 
     // ---- Trio: o personagem reage quando o mouse entra na faixa dele ----
     for (const a of $$('.trio article')) {
-      const b = new Bicho(a.dataset.bicho); palco(a.querySelector('canvas'), [b], { altura: 3.3, centro: 1.3 });
+      const b = new Bicho(a.dataset.bicho); palco(a.querySelector('.palco'), [b], { altura: 3.3, centro: 1.3 });
       const anima = () => { b.pula(3.6); b.alegra(); b.animo = 1; };
       a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') anima(); }); a.addEventListener('pointerleave', () => b.animo = 0); a.addEventListener('click', anima);
     }
